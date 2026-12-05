@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSEC ASTU Competitive Programming Bootcamp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="580323a7dbfe663a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0F',
+        'surface-container-low': '#0E0E15',
+        'surface-container': '#12121A',
+        'surface-container-high': '#1A1A26',
+        'on-surface': '#F3EFF7',
+        'on-surface-variant': '#ACAAB1',
+        'outline': '#5F5D64',
+        'outline-variant': '#262636',
+        'primary': '#22F57A',
+        'on-primary': '#00210A',
+        'primary-container': '#003916',
+        'on-primary-container': '#64FF91',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0A0A0F',
+        'secondary-container': '#23005C',
+        'on-secondary-container': '#D0BCFF',
+        'error': '#FF4D6D',
+        'on-error': '#0A0A0F',
+        'error-container': '#40000F',
+        'on-error-container': '#FFB2B8',
+        'warning': '#F59E0B',
+        'on-warning': '#0A0A0F',
+        'warning-container': '#2A1700',
+        'on-warning-container': '#FFB95F',
+        'rank-newbie': '#929097',
+        'rank-pupil': '#22F57A',
+        'rank-specialist': '#22D3EE',
+        'rank-expert': '#60A5FA',
+        'rank-cm': '#C084FC',
+        'rank-master': '#FB923C',
+        'rank-gm': '#FF4D6D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '80px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'code-lg': ['28px', { lineHeight: '34px', letterSpacing: '2px', fontWeight: '700' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'verdict-pop': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'verdict-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'verdict-pop': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(172, 170, 177, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 70% 35%, rgba(34, 245, 122, 0.12), transparent 50%),
+                  radial-gradient(circle at 25% 60%, rgba(139, 92, 246, 0.12), transparent 55%);
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .cursor-blink { animation: blink 1s step-end infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col bg-dot-grid">
+
+    <!-- Sticky Top Nav -->
+    <header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="font-code text-code-md text-primary">&gt;_</span>
+          <span class="font-code text-code-md text-on-surface">csec/cp-bootcamp</span>
+          <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-code text-label-sm text-on-surface-variant">CSEC ASTU</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#about" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+          <a href="#curriculum" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Curriculum</a>
+          <a href="#schedule" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Schedule</a>
+          <a href="#leaderboard" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Leaderboard</a>
+          <a href="#faq" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../check-in/StudentCheckIn.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-2 h-2 rounded-full bg-on-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Check In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section -->
+      <section class="hero-glow border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-16 md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-container border border-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+              <span class="font-code text-code-sm text-on-surface-variant" data-design-text-token="code-sm">Adama Science &amp; Technology University • Fall Cohort</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Think in algorithms.<br>
+              Compete like a pro<span class="font-code text-primary cursor-blink">_</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              A hands-on competitive programming bootcamp by CSEC ASTU, training ASTU students from their first algorithm to contest-ready problem solving.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a href="../check-in/StudentCheckIn.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+                <span data-design-text-token="label-lg">Check In to Today&#39;s Session</span>
+              </a>
+
+              <a href="#curriculum" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-secondary hover:text-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span data-design-text-token="label-lg">View Curriculum</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Stylized C++ Code Editor Window -->
+          <div class="lg:col-span-5">
+            <div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+              <div class="px-4 py-3 bg-surface-container-high border-b border-outline-variant flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+                  <span class="ml-2 font-code text-code-sm text-on-surface-variant">bfs_shortest_path.cpp</span>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-primary font-code text-code-sm">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="code-sm">ACCEPTED</span>
+                </span>
+              </div>
+
+              <pre class="p-5 font-code text-code-sm text-on-surface overflow-x-auto leading-relaxed"><code><span class="text-on-surface-variant">#include</span> <span class="text-primary">&lt;bits/stdc++.h&gt;</span>
+<span class="text-on-surface-variant">using namespace</span> std;
+
+<span class="text-on-surface-variant">// Time: O(V + E) • EtCPC Practice</span>
+<span class="text-on-surface-variant">int</span> main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    <span class="text-on-surface-variant">int</span> n, m; cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;<span class="text-on-surface-variant">int</span>&gt; dist(n + 1, -1);
+    queue&lt;<span class="text-on-surface-variant">int</span>&gt; q;
+    dist[1] = 0; q.push(1);
+
+    cout &lt;&lt; <span class="text-primary">&#34;AC in 14ms\n&#34;</span>;
+}</code></pre>
+
+              <div class="px-5 py-3 bg-surface-container-low border-t border-outline-variant flex items-center justify-between font-code text-code-sm text-on-surface-variant tabular-nums">
+                <span>Runtime: 14 ms</span>
+                <span>Memory: 2.4 MB</span>
+                <span class="text-primary">O(V + E)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Strip -->
+      <section class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-10 grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <span class="font-code text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">184</span>
+            <span class="font-body text-body-md text-on-surface-variant">ASTU students trained</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-code text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">24</span>
+            <span class="font-body text-body-md text-on-surface-variant">Live lab sessions held</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-code text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">1,420+</span>
+            <span class="font-body text-body-md text-on-surface-variant">Judge problems solved</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-code text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">12</span>
+            <span class="font-body text-body-md text-on-surface-variant">Rated mashup contests</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="max-w-6xl mx-auto px-gutter-lg py-16 md:py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="font-code text-code-sm text-primary">&gt; cat about_bootcamp.md</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Built by CSEC ASTU for every problem solver on campus</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Whether you are writing your first loop in C++ or targeting a medal at the Ethiopian Collegiate Programming Contest (EtCPC), our structured track turns theory into speed under pressure.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-6 h-full flex flex-col gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">code_blocks</span>
+              <span class="font-code text-label-sm text-on-surface-variant" data-design-text-token="label-sm">01 // FUNDAMENTALS</span>
+            </header>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">First Algorithm to Contest Ready</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Start with complexity analysis and STL containers, then progress systematically into graphs, dynamic programming, and segment trees.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-6 h-full flex flex-col gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">groups</span>
+              <span class="font-code text-label-sm text-on-surface-variant" data-design-text-token="label-sm">02 // ALL LEVELS</span>
+            </header>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Open to All ASTU Students</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">First-year freshmen and senior CSE/SE majors collaborate in peer-mentored pods with weekly live debugging and editorial walkthroughs.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-6 h-full flex flex-col gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">trophy</span>
+              <span class="font-code text-label-sm text-on-surface-variant" data-design-text-token="label-sm">03 // ICPC &amp; CAREERS</span>
+            </header>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">EtCPC &amp; Technical Interviews</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sharpens algorithmic intuition for ICPC-style regional contests and global software engineering interviews.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Curriculum Roadmap -->
+      <section id="curriculum" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-16 md:py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-code text-code-sm text-primary">&gt; ./roadmap --weeks=10</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">10-Week Algorithmic Curriculum</h2>
+            <p class="font-body text-body-lg text-on-surface-variant">Each week pairs a 90-minute interactive lecture with a curated 6-problem Codeforces mashup.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W01</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Complexity &amp; STL</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Big-O, vectors, sets, maps, fast I/O</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Beginner</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W02</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Prefix Sums &amp; Two Pointers</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">1D/2D range queries and sliding windows</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Beginner</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W03</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Binary Search</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Monotonic predicates &amp; binary search on answer</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Beginner</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W04</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Sorting &amp; Greedy</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Exchange arguments, intervals, priority queues</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Intermediate</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W05</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Recursion &amp; Backtracking</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">State space search, pruning, bitmask subsets</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Intermediate</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W06</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Graphs (BFS / DFS)</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Connected components, topological sort, cycles</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Intermediate</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W07</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Shortest Paths</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Dijkstra, Bellman-Ford, Floyd-Warshall, DSU</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Intermediate</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W08</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Dynamic Programming</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Knapsack, LIS, grid DP, state transitions</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Advanced</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W09</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Number Theory</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Sieve, modular inverse, GCD, combinatorics</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Advanced</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-code text-code-md text-primary tabular-nums">W10</span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Trees &amp; Segment Trees</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">LCA, Euler tour, range updates &amp; lazy prop</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-code text-label-sm">Contest Pro</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly Schedule & Leaderboard Preview -->
+      <section id="schedule" class="max-w-6xl mx-auto px-gutter-lg py-16 md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Weekly Schedule -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-2">
+            <span class="font-code text-code-sm text-primary">&gt; cron --weekly</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Weekly Schedule</h2>
+          </div>
+
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col gap-5">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Wednesday Lecture &amp; Lab</p>
+                <p class="font-body text-body-md text-on-surface-variant">Algorithm deep dive + live coding</p>
+              </div>
+              <span class="font-code text-code-sm text-primary tabular-nums">17:30 – 19:30</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Saturday Contest &amp; Editorial</p>
+                <p class="font-body text-body-md text-on-surface-variant">2-hour ICPC-style mashup + upsolving</p>
+              </div>
+              <span class="font-code text-code-sm text-primary tabular-nums">14:00 – 17:00</span>
+            </div>
+
+            <div class="flex items-center gap-3 text-on-surface-variant">
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">location_on</span>
+              <span class="font-body text-body-md">ASTU Main Campus • Block 508, CS Lab 304</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard Preview -->
+        <div id="leaderboard" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="font-code text-code-sm text-primary">&gt; top --limit=5</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Top Streak Leaders</h2>
+            </div>
+            <a href="../leaderboard/FullLeaderboard.html" class="inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline">
+              <span>View full leaderboard</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-high border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-on-surface-variant">Rank</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-on-surface-variant">Handle</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-on-surface-variant">Solved</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-on-surface-variant">Streak</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-code text-code-md text-primary tabular-nums">#01</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-primary">abebe_dp</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">142</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-primary tabular-nums">
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>12</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">#02</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface">dawit_graphs</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">129</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-primary tabular-nums">
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>11</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">#03</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface">tigist_ac</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">118</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-primary tabular-nums">
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>10</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">#04</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface">bekele_stl</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">104</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-primary tabular-nums">
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>9</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">#05</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface">hana_binary</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">91</td>
+                  <td class="px-5 py-3.5 font-code text-code-md text-primary tabular-nums">
+                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>8</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resources Section -->
+      <section class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-16 md:py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-2">
+            <span class="font-code text-code-sm text-primary">&gt; ls /resources</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Practice &amp; Handbooks</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <a href="#codeforces" class="bg-surface-container border border-outline-variant rounded-lg p-5 h-full flex flex-col gap-2 hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">terminal</span>
+              <h3 class="font-title text-title-md text-on-surface">Codeforces ASTU</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Official club group for weekly mashups and Div 2/3 ladders.</p>
+            </a>
+            <a href="#cses" class="bg-surface-container border border-outline-variant rounded-lg p-5 h-full flex flex-col gap-2 hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">dataset</span>
+              <h3 class="font-title text-title-md text-on-surface">CSES Problem Set</h3>
+              <p class="font-body text-body-md text-on-surface-variant">300 classic algorithmic tasks covering DP, graphs, and trees.</p>
+            </a>
+            <a href="#cp-algorithms" class="bg-surface-container border border-outline-variant rounded-lg p-5 h-full flex flex-col gap-2 hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">menu_book</span>
+              <h3 class="font-title text-title-md text-on-surface">CP-Algorithms</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Reference implementations and complexity proofs in C++.</p>
+            </a>
+            <a href="#etcpc" class="bg-surface-container border border-outline-variant rounded-lg p-5 h-full flex flex-col gap-2 hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">emoji_events</span>
+              <h3 class="font-title text-title-md text-on-surface">EtCPC Archive</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Past Ethiopian Collegiate Programming Contest problem sets.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section id="faq" class="max-w-4xl mx-auto px-gutter-lg py-16 md:py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-2">
+          <span class="font-code text-code-sm text-primary">&gt; man faq</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <details class="bg-surface-container border border-outline-variant rounded-lg p-5 group" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span>How do attendance rules and certificates work?</span>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="mt-3 font-body text-body-md text-on-surface-variant">
+              Students check in during each lab session using the 6-character rotating code shown on the projector. Maintaining 80%+ attendance and solving at least 3 problems per week qualifies you for the CSEC ASTU Bootcamp Certificate and EtCPC team selection.
+            </p>
+          </details>
+
+          <details class="bg-surface-container border border-outline-variant rounded-lg p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span>What are the prerequisites to join?</span>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="mt-3 font-body text-body-md text-on-surface-variant">
+              Basic familiarity with variables, loops, arrays, and functions in any language. First-year ASTU students who have completed Intro to Programming are ready for Week 1.
+            </p>
+          </details>
+
+          <details class="bg-surface-container border border-outline-variant rounded-lg p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span>Which programming languages are allowed?</span>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="mt-3 font-body text-body-md text-on-surface-variant">
+              Lectures and editorials use C++20 for STL speed and ICPC compatibility, but you are welcome to submit in Python 3 or Java on Codeforces and CSES.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span class="font-code text-code-md text-primary">&gt;_</span>
+            <span class="font-title text-title-md text-on-surface">CSEC ASTU</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">Computer Science &amp; Engineering Club • Adama Science and Technology University, Ethiopia</p>
+          <p class="font-code text-code-sm text-primary mt-1">&gt; exit 0</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#telegram" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Telegram</a>
+          <a href="#github" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">GitHub</a>
+          <a href="#linkedin" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">LinkedIn</a>
+          <a href="../admin-login/AdminLogin.html" class="font-code text-code-sm text-on-surface-variant hover:text-secondary transition-colors">Admin</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

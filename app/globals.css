@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Color Palette — CSEC ASTU CP Bootcamp Stitch Tokens */
+  --color-surface: #0A0A0F;
+  --color-surface-container-low: #0E0E15;
+  --color-surface-container: #12121A;
+  --color-surface-container-high: #1A1A26;
+  --color-on-surface: #F3EFF7;
+  --color-on-surface-variant: #ACAAB1;
+  --color-outline: #5F5D64;
+  --color-outline-variant: #262636;
+  --color-primary: #22F57A;
+  --color-on-primary: #00210A;
+  --color-primary-container: #003916;
+  --color-on-primary-container: #64FF91;
+  --color-secondary: #8B5CF6;
+  --color-on-secondary: #0A0A0F;
+  --color-secondary-container: #23005C;
+  --color-on-secondary-container: #D0BCFF;
+  --color-error: #FF4D6D;
+  --color-on-error: #0A0A0F;
+  --color-error-container: #40000F;
+  --color-on-error-container: #FFB2B8;
+  --color-warning: #F59E0B;
+  --color-on-warning: #0A0A0F;
+  --color-warning-container: #2A1700;
+  --color-on-warning-container: #FFB95F;
+  --color-rank-newbie: #929097;
+  --color-rank-pupil: #22F57A;
+  --color-rank-specialist: #22D3EE;
+  --color-rank-expert: #60A5FA;
+  --color-rank-cm: #C084FC;
+  --color-rank-master: #FB923C;
+  --color-rank-gm: #FF4D6D;
+
+  /* Typography Families */
+  --font-display: var(--font-inter), "Inter", sans-serif;
+  --font-headline: var(--font-inter), "Inter", sans-serif;
+  --font-title: var(--font-inter), "Inter", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-label: var(--font-inter), "Inter", sans-serif;
+  --font-code: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+  /* Custom Type Scale */
+  --text-display-xl: 4.5rem;
+  --text-display-xl--line-height: 5rem;
+  --text-display-xl--letter-spacing: -2px;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-xl-mobile: 2rem;
+  --text-display-xl-mobile--line-height: 2.375rem;
+  --text-display-xl-mobile--letter-spacing: -1px;
+  --text-display-xl-mobile--font-weight: 700;
+
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 3.875rem;
+  --text-display-lg--letter-spacing: -1.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.75px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.625rem;
+  --text-headline-lg--letter-spacing: -0.75px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 1.625rem;
+  --text-headline-lg-mobile--line-height: 2rem;
+  --text-headline-lg-mobile--letter-spacing: -0.5px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--letter-spacing: -0.4px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 1.125rem;
+  --text-title-lg--line-height: 1.5rem;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.625rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.375rem;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 500;
+
+  --text-code-lg: 1.75rem;
+  --text-code-lg--line-height: 2.125rem;
+  --text-code-lg--letter-spacing: 2px;
+  --text-code-lg--font-weight: 700;
+
+  --text-code-md: 0.875rem;
+  --text-code-md--line-height: 1.375rem;
+  --text-code-md--font-weight: 500;
+
+  --text-code-sm: 0.75rem;
+  --text-code-sm--line-height: 1.125rem;
+  --text-code-sm--font-weight: 500;
+
+  /* Spacing Gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Border Radii */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 220ms;
+  --transition-duration-verdict-pop: 300ms;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(172, 170, 177, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-dot-grid-subtle {
+  background-image: radial-gradient(rgba(172, 170, 177, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-dot-grid-projector {
+  background-image: radial-gradient(rgba(172, 170, 177, 0.10) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.hero-glow {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 35%, rgba(34, 245, 122, 0.12), transparent 50%),
+    radial-gradient(circle at 25% 60%, rgba(139, 92, 246, 0.12), transparent 55%);
+}
+
+.hero-glow::before,
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(64px);
+  will-change: transform, opacity;
+}
+
+.hero-glow::before {
+  width: 34rem;
+  height: 34rem;
+  top: -8rem;
+  right: 8%;
+  background: radial-gradient(circle, rgba(34, 245, 122, 0.14), transparent 70%);
+  animation: ambient-drift-primary 16s ease-in-out infinite alternate;
+}
+
+.hero-glow::after {
+  width: 32rem;
+  height: 32rem;
+  bottom: -10rem;
+  left: 6%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.14), transparent 70%);
+  animation: ambient-drift-secondary 20s ease-in-out infinite alternate;
+}
+
+.center-glow {
+  background: radial-gradient(circle at 50% 35%, rgba(34, 245, 122, 0.10), transparent 55%);
+}
+
+.auth-glow {
+  background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.12), transparent 50%);
+}
+
+.projector-glow {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, rgba(34, 245, 122, 0.14), transparent 55%);
+}
+
+@keyframes ambient-drift-primary {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-40px, 28px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes ambient-drift-secondary {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(44px, -24px, 0) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink,
+  .hero-glow::before,
+  .hero-glow::after {
+    animation: none;
+  }
+}
+
+/* Native date input calendar icon visibility in dark mode */
+input[type="date"] {
+  color-scheme: dark;
+}

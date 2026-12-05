@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Leaderboard — CSEC ASTU CP Bootcamp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="580323a7dbfe663a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0F',
+        'surface-container-low': '#0E0E15',
+        'surface-container': '#12121A',
+        'surface-container-high': '#1A1A26',
+        'on-surface': '#F3EFF7',
+        'on-surface-variant': '#ACAAB1',
+        'outline': '#5F5D64',
+        'outline-variant': '#262636',
+        'primary': '#22F57A',
+        'on-primary': '#00210A',
+        'primary-container': '#003916',
+        'on-primary-container': '#64FF91',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0A0A0F',
+        'secondary-container': '#23005C',
+        'on-secondary-container': '#D0BCFF',
+        'error': '#FF4D6D',
+        'on-error': '#0A0A0F',
+        'error-container': '#40000F',
+        'on-error-container': '#FFB2B8',
+        'warning': '#F59E0B',
+        'on-warning': '#0A0A0F',
+        'warning-container': '#2A1700',
+        'on-warning-container': '#FFB95F',
+        'rank-newbie': '#929097',
+        'rank-pupil': '#22F57A',
+        'rank-specialist': '#22D3EE',
+        'rank-expert': '#60A5FA',
+        'rank-cm': '#C084FC',
+        'rank-master': '#FB923C',
+        'rank-gm': '#FF4D6D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '80px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'code-lg': ['28px', { lineHeight: '34px', letterSpacing: '2px', fontWeight: '700' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'verdict-pop': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'verdict-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'verdict-pop': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(172, 170, 177, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col bg-dot-grid">
+
+    <!-- Sticky Top Nav (Exact Landing Page Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+          <span class="font-code text-code-md text-primary">&gt;_</span>
+          <span class="font-code text-code-md text-on-surface">csec/cp-bootcamp</span>
+          <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-code text-label-sm text-on-surface-variant">CSEC ASTU</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../landing/LandingPage.html#about" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">About</a>
+          <a href="../landing/LandingPage.html#curriculum" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Curriculum</a>
+          <a href="../landing/LandingPage.html#schedule" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Schedule</a>
+          <a href="../leaderboard/FullLeaderboard.html" aria-current="page" class="font-label text-label-lg text-primary">Leaderboard</a>
+          <a href="../landing/LandingPage.html#faq" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">FAQ</a>
+        </nav>
+
+        <a href="../check-in/StudentCheckIn.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors">
+          <span class="w-2 h-2 rounded-full bg-on-primary" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg">Check In</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-12 flex flex-col gap-10">
+      <div class="flex flex-col gap-2">
+        <span class="font-code text-code-sm text-primary">&gt; leaderboard --cohort=fall-2026</span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Bootcamp Standings</h1>
+        <p class="font-body text-body-lg text-on-surface-variant">Ranked by attendance consistency, longest streak, and solved mashup problems.</p>
+      </div>
+
+      <!-- Top 3 Podium Layout -->
+      <section aria-label="Top 3 Podium" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+        <!-- 2nd Place -->
+        <article class="order-2 md:order-1 bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-code text-headline-md text-on-surface-variant tabular-nums">#02</span>
+            <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Graph Master</span>
+          </div>
+          <div>
+            <h2 class="font-code text-title-lg text-on-surface">dawit_graphs</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Dawit Mekonnen • 129 solved</p>
+          </div>
+          <div class="pt-3 border-t border-outline-variant flex items-center justify-between font-code text-code-sm tabular-nums">
+            <span class="text-on-surface">96% attendance</span>
+            <span class="text-primary inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>11</span>
+          </div>
+        </article>
+
+        <!-- 1st Place (Highlighted Center) -->
+        <article class="order-1 md:order-2 bg-surface-container border border-primary rounded-lg p-7 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-code text-headline-lg-mobile text-primary tabular-nums">#01</span>
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-code text-label-sm">EtCPC Finalist</span>
+          </div>
+          <div>
+            <h2 class="font-code text-headline-md text-primary">abebe_dp</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Abebe Kebede • 142 solved</p>
+          </div>
+          <div class="pt-3 border-t border-outline-variant flex items-center justify-between font-code text-code-md tabular-nums">
+            <span class="text-on-surface">98% attendance</span>
+            <span class="text-primary inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>12</span>
+          </div>
+        </article>
+
+        <!-- 3rd Place -->
+        <article class="order-3 bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-code text-headline-md text-on-surface-variant tabular-nums">#03</span>
+            <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">10-Streak</span>
+          </div>
+          <div>
+            <h2 class="font-code text-title-lg text-on-surface">tigist_ac</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Tigist Hailu • 118 solved</p>
+          </div>
+          <div class="pt-3 border-t border-outline-variant flex items-center justify-between font-code text-code-sm tabular-nums">
+            <span class="text-on-surface">94% attendance</span>
+            <span class="text-primary inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>10</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Full Ranked Table -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-high border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Rank</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Handle</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Attendance %</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Longest Streak</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Badges</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-code text-code-md text-primary tabular-nums">#01</td>
+                <td class="px-5 py-4 font-code text-code-md text-primary">abebe_dp</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">98%</td>
+                <td class="px-5 py-4 font-code text-code-md text-primary tabular-nums">12 sessions</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-code text-label-sm">EtCPC Finalist</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">#02</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface">dawit_graphs</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">96%</td>
+                <td class="px-5 py-4 font-code text-code-md text-primary tabular-nums">11 sessions</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Graph Master</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">#03</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface">tigist_ac</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">94%</td>
+                <td class="px-5 py-4 font-code text-code-md text-primary tabular-nums">10 sessions</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">10-Streak</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">#04</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface">bekele_stl</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">91%</td>
+                <td class="px-5 py-4 font-code text-code-md text-primary tabular-nums">9 sessions</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Binary Search Pro</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">#05</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface">hana_binary</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">88%</td>
+                <td class="px-5 py-4 font-code text-code-md text-primary tabular-nums">8 sessions</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Clean Code</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">#06</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface">samuel_cpp</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">82%</td>
+                <td class="px-5 py-4 font-code text-code-md text-primary tabular-nums">5 sessions</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm">Rising Star</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Exact Landing Page Shell Parity) -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span class="font-code text-code-md text-primary">&gt;_</span>
+            <span class="font-title text-title-md text-on-surface">CSEC ASTU</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">Computer Science &amp; Engineering Club • Adama Science and Technology University, Ethiopia</p>
+          <p class="font-code text-code-sm text-primary mt-1">&gt; exit 0</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#telegram" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Telegram</a>
+          <a href="#github" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">GitHub</a>
+          <a href="#linkedin" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

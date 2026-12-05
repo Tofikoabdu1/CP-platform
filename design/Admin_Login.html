@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — CSEC ASTU CP Bootcamp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="580323a7dbfe663a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0F',
+        'surface-container-low': '#0E0E15',
+        'surface-container': '#12121A',
+        'surface-container-high': '#1A1A26',
+        'on-surface': '#F3EFF7',
+        'on-surface-variant': '#ACAAB1',
+        'outline': '#5F5D64',
+        'outline-variant': '#262636',
+        'primary': '#22F57A',
+        'on-primary': '#00210A',
+        'primary-container': '#003916',
+        'on-primary-container': '#64FF91',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0A0A0F',
+        'secondary-container': '#23005C',
+        'on-secondary-container': '#D0BCFF',
+        'error': '#FF4D6D',
+        'on-error': '#0A0A0F',
+        'error-container': '#40000F',
+        'on-error-container': '#FFB2B8',
+        'warning': '#F59E0B',
+        'on-warning': '#0A0A0F',
+        'warning-container': '#2A1700',
+        'on-warning-container': '#FFB95F',
+        'rank-newbie': '#929097',
+        'rank-pupil': '#22F57A',
+        'rank-specialist': '#22D3EE',
+        'rank-expert': '#60A5FA',
+        'rank-cm': '#C084FC',
+        'rank-master': '#FB923C',
+        'rank-gm': '#FF4D6D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '80px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'code-lg': ['28px', { lineHeight: '34px', letterSpacing: '2px', fontWeight: '700' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'verdict-pop': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'verdict-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'verdict-pop': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(172, 170, 177, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .auth-glow {
+      background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.12), transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col justify-between bg-dot-grid auth-glow px-6 py-8">
+    <header class="max-w-md w-full mx-auto flex items-center justify-between">
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span class="font-code text-code-sm">csec/cp-bootcamp</span>
+      </a>
+      <span class="font-code text-code-sm text-secondary">organizer-auth</span>
+    </header>
+
+    <main class="max-w-md w-full mx-auto my-auto">
+      <article class="bg-surface-container border border-outline-variant rounded-lg p-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">admin_panel_settings</span>
+            <h1 class="font-code text-headline-md text-on-surface">&gt; sudo csec-admin</h1>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Authenticate to manage attendance sessions, projector codes, and cohort analytics.
+          </p>
+        </div>
+
+        <form class="flex flex-col gap-5" onsubmit="event.preventDefault(); window.location.href=&#39;../admin-dashboard/AdminDashboard.html&#39;;">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Organizer Passphrase</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">lock</span>
+              <input type="password" placeholder="••••••••••••" value="csec-astu-2026" autocomplete="current-password" required class="w-full pl-11 pr-4 py-3 rounded bg-surface-container-low border border-outline-variant text-on-surface font-code text-code-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Authorized CSEC ASTU competitive programming leads only</span>
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Authenticate Session</span>
+          </button>
+        </form>
+      </article>
+    </main>
+
+    <footer class="max-w-md w-full mx-auto text-center">
+      <p class="font-code text-code-sm text-on-surface-variant">CSEC ASTU Admin Console • v2.4</p>
+    </footer>
+  </div>
+
+
+</body></html>

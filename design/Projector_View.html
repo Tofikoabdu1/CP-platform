@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projector View — CSEC ASTU CP Bootcamp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="580323a7dbfe663a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0F',
+        'surface-container-low': '#0E0E15',
+        'surface-container': '#12121A',
+        'surface-container-high': '#1A1A26',
+        'on-surface': '#F3EFF7',
+        'on-surface-variant': '#ACAAB1',
+        'outline': '#5F5D64',
+        'outline-variant': '#262636',
+        'primary': '#22F57A',
+        'on-primary': '#00210A',
+        'primary-container': '#003916',
+        'on-primary-container': '#64FF91',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0A0A0F',
+        'secondary-container': '#23005C',
+        'on-secondary-container': '#D0BCFF',
+        'error': '#FF4D6D',
+        'on-error': '#0A0A0F',
+        'error-container': '#40000F',
+        'on-error-container': '#FFB2B8',
+        'warning': '#F59E0B',
+        'on-warning': '#0A0A0F',
+        'warning-container': '#2A1700',
+        'on-warning-container': '#FFB95F',
+        'rank-newbie': '#929097',
+        'rank-pupil': '#22F57A',
+        'rank-specialist': '#22D3EE',
+        'rank-expert': '#60A5FA',
+        'rank-cm': '#C084FC',
+        'rank-master': '#FB923C',
+        'rank-gm': '#FF4D6D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '80px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'code-lg': ['28px', { lineHeight: '34px', letterSpacing: '2px', fontWeight: '700' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'verdict-pop': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'verdict-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'verdict-pop': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(172, 170, 177, 0.10) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .projector-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(34, 245, 122, 0.14), transparent 55%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col justify-between bg-dot-grid projector-glow p-8 md:p-12">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-code text-headline-md text-primary">&gt;_</span>
+        <span class="font-title text-title-lg text-on-surface">CSEC ASTU CP Bootcamp</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container font-code text-title-md tabular-nums">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+          42 / 60 present
+        </span>
+        <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-code text-code-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close_fullscreen</span>
+          <span>Exit</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Center Lecture-Hall Display -->
+    <main class="max-w-5xl w-full mx-auto my-auto py-8 flex flex-col items-center gap-10 text-center">
+      <div class="flex flex-col gap-2">
+        <span class="font-code text-title-md text-primary">WEEK 06 • SESSION #12 • LAB 304</span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface">Graph Traversal (BFS &amp; DFS)</h1>
+      </div>
+
+      <div class="w-full bg-surface-container border border-outline-variant rounded-xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+        <!-- Giant Code -->
+        <div class="md:col-span-8 flex flex-col items-center gap-6">
+          <span class="font-code text-code-md text-on-surface-variant tracking-widest">ENTER THIS CODE ON YOUR PHONE</span>
+          <p class="font-code text-display-xl-mobile md:text-display-xl text-primary tracking-widest tabular-nums">7K9M2X</p>
+
+          <!-- Countdown Ring -->
+          <div class="flex items-center gap-4">
+            <div class="relative w-16 h-16 flex items-center justify-center">
+              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#262636" stroke-width="5"></circle>
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#22F57A" stroke-width="5" stroke-dasharray="175.9" stroke-dashoffset="48" stroke-linecap="round"></circle>
+              </svg>
+              <span class="absolute font-code text-code-md text-on-surface tabular-nums">2:45</span>
+            </div>
+            <span class="font-body text-title-md text-on-surface-variant">Code rotates in 02:45</span>
+          </div>
+        </div>
+
+        <!-- Giant QR Code -->
+        <div class="md:col-span-4 flex flex-col items-center gap-3">
+          <div class="p-4 rounded-lg bg-on-surface">
+            <svg class="w-48 h-48" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Projector QR Code for session 7K9M2X">
+              <rect width="21" height="21" fill="#F3EFF7"></rect>
+              <path fill="#0A0A0F" d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1 1h3v3H3V3zm10-2h7v7h-7V1zm1 1v5h5V2h-5zm1 1h3v3h-3V3zM1 13h7v7H1v-7zm1 1v5h5v-5H2zm1 1h3v3H3v-3zm6-13h2v2H9V2zm0 4h2v2H9V6zm2 2h2v2h-2V8zm-2 2h2v2H9v-2zm4-1h2v2h-2V9zm2 2h2v2h-2v-2zm2-2h2v2h-2V9zm-6 4h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm2 2h2v2h-2v-2zm-6 2h2v2h-2v-2zm4 2h2v2h-2v-2zm2-2h2v2h-2v-2z"></path>
+            </svg>
+          </div>
+          <span class="font-code text-code-md text-on-surface-variant">Scan to check in</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="flex items-center justify-between text-on-surface-variant font-code text-code-md">
+      <span>Adama Science and Technology University</span>
+      <span>csec-astu.org/checkin</span>
+    </footer>
+  </div>
+
+
+</body></html>

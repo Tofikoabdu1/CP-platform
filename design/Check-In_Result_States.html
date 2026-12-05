@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check-In Result States — CSEC ASTU CP Bootcamp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="580323a7dbfe663a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0F',
+        'surface-container-low': '#0E0E15',
+        'surface-container': '#12121A',
+        'surface-container-high': '#1A1A26',
+        'on-surface': '#F3EFF7',
+        'on-surface-variant': '#ACAAB1',
+        'outline': '#5F5D64',
+        'outline-variant': '#262636',
+        'primary': '#22F57A',
+        'on-primary': '#00210A',
+        'primary-container': '#003916',
+        'on-primary-container': '#64FF91',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0A0A0F',
+        'secondary-container': '#23005C',
+        'on-secondary-container': '#D0BCFF',
+        'error': '#FF4D6D',
+        'on-error': '#0A0A0F',
+        'error-container': '#40000F',
+        'on-error-container': '#FFB2B8',
+        'warning': '#F59E0B',
+        'on-warning': '#0A0A0F',
+        'warning-container': '#2A1700',
+        'on-warning-container': '#FFB95F',
+        'rank-newbie': '#929097',
+        'rank-pupil': '#22F57A',
+        'rank-specialist': '#22D3EE',
+        'rank-expert': '#60A5FA',
+        'rank-cm': '#C084FC',
+        'rank-master': '#FB923C',
+        'rank-gm': '#FF4D6D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '80px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'code-lg': ['28px', { lineHeight: '34px', letterSpacing: '2px', fontWeight: '700' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'verdict-pop': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'verdict-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'verdict-pop': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(172, 170, 177, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin-slow { animation: spin 1.1s linear infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen bg-dot-grid px-4 py-6">
+    <header class="max-w-md w-full mx-auto flex items-center justify-between mb-6">
+      <a href="../check-in/StudentCheckIn.html" class="inline-flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span class="font-code text-code-sm">Back to Check-In</span>
+      </a>
+      <span class="font-code text-code-sm text-on-surface-variant">Verdict States</span>
+    </header>
+
+    <main class="max-w-md w-full mx-auto flex flex-col gap-6">
+      <!-- State 1: ACCEPTED -->
+      <article class="bg-surface-container border border-primary rounded-lg p-6 flex flex-col items-center text-center gap-4">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-code text-code-md">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="code-md">ACCEPTED</span>
+        </span>
+
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md text-on-surface">Dawit Mekonnen</h1>
+          <p class="font-code text-code-sm text-on-surface-variant tabular-nums">UGR/25412/14 • Checked in at 14:04:18 EAT</p>
+        </div>
+
+        <div class="w-full py-3 px-4 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-warning text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span class="font-code text-code-md text-primary tabular-nums">7-session streak</span>
+        </div>
+      </article>
+
+      <!-- State 2: WRONG ANSWER -->
+      <article class="bg-surface-container border border-error rounded-lg p-6 flex flex-col items-center text-center gap-4">
+        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-error-container text-on-error-container border border-error font-code text-code-md">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cancel</span>
+          <span data-design-text-token="code-md">WRONG ANSWER</span>
+        </span>
+
+        <p class="font-body text-body-md text-on-surface">
+          Invalid or expired code — check the projector and try again.
+        </p>
+
+        <a href="../check-in/StudentCheckIn.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-error transition-colors">
+          <span>Re-enter Code</span>
+        </a>
+      </article>
+
+      <!-- State 3: ALREADY CHECKED IN -->
+      <article class="bg-surface-container border border-warning rounded-lg p-6 flex flex-col items-center text-center gap-4">
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-warning font-code text-code-md">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+          <span data-design-text-token="code-md">ALREADY RECORDED</span>
+        </span>
+
+        <div class="flex flex-col gap-1">
+          <p class="font-body text-body-md text-on-surface">Your attendance for Week 06 is already logged.</p>
+          <p class="font-code text-code-sm text-on-surface-variant tabular-nums">Original check-in: 14:01:09 EAT</p>
+        </div>
+      </article>
+
+      <!-- State 4: LOADING -->
+      <article class="bg-surface-container border border-outline-variant rounded-lg p-6 flex items-center justify-center gap-3">
+        <span class="material-symbols-outlined text-primary text-headline-md spin-slow" aria-hidden="true">progress_activity</span>
+        <span class="font-code text-code-md text-on-surface">Running tests...</span>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

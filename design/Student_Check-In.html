@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Check-In — CSEC ASTU CP Bootcamp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="580323a7dbfe663a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0F',
+        'surface-container-low': '#0E0E15',
+        'surface-container': '#12121A',
+        'surface-container-high': '#1A1A26',
+        'on-surface': '#F3EFF7',
+        'on-surface-variant': '#ACAAB1',
+        'outline': '#5F5D64',
+        'outline-variant': '#262636',
+        'primary': '#22F57A',
+        'on-primary': '#00210A',
+        'primary-container': '#003916',
+        'on-primary-container': '#64FF91',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0A0A0F',
+        'secondary-container': '#23005C',
+        'on-secondary-container': '#D0BCFF',
+        'error': '#FF4D6D',
+        'on-error': '#0A0A0F',
+        'error-container': '#40000F',
+        'on-error-container': '#FFB2B8',
+        'warning': '#F59E0B',
+        'on-warning': '#0A0A0F',
+        'warning-container': '#2A1700',
+        'on-warning-container': '#FFB95F',
+        'rank-newbie': '#929097',
+        'rank-pupil': '#22F57A',
+        'rank-specialist': '#22D3EE',
+        'rank-expert': '#60A5FA',
+        'rank-cm': '#C084FC',
+        'rank-master': '#FB923C',
+        'rank-gm': '#FF4D6D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '80px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'code-lg': ['28px', { lineHeight: '34px', letterSpacing: '2px', fontWeight: '700' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'verdict-pop': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'verdict-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'verdict-pop': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(172, 170, 177, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .center-glow {
+      background: radial-gradient(circle at 50% 35%, rgba(34, 245, 122, 0.10), transparent 55%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col justify-between bg-dot-grid center-glow px-4 py-6">
+    <!-- Top Mini Bar -->
+    <header class="max-w-md w-full mx-auto flex items-center justify-between">
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span class="font-code text-code-sm">csec/cp-bootcamp</span>
+      </a>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-code text-label-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+        LIVE
+      </span>
+    </header>
+
+    <!-- Focused Check-In Card -->
+    <main class="max-w-md w-full mx-auto my-auto py-8">
+      <article class="bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col gap-6">
+        <!-- Session Metadata -->
+        <div class="flex flex-col gap-2 pb-4 border-b border-outline-variant">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code text-code-sm text-primary">WEEK 06 • SESSION #12</span>
+            <span class="font-code text-code-sm text-on-surface-variant tabular-nums">Dec 5, 2026</span>
+          </div>
+          <p class="font-title text-title-md text-on-surface">Graph Traversal (BFS &amp; DFS) — Lab 304</p>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface">Check in to today&#39;s session</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Verify your attendance before the code rotates.</p>
+        </div>
+
+        <form id="checkin-form" class="flex flex-col gap-5" onsubmit="event.preventDefault(); window.location.href=&#39;../check-in-states/CheckInResultStates.html&#39;;">
+          <!-- Student ID Input -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Student ID</span>
+            <input type="text" value="UGR/25412/14" placeholder="UGR/25412/14" required class="w-full px-4 py-3 rounded bg-surface-container-low border border-outline-variant text-on-surface font-code text-code-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <!-- 6-Character Segmented Code Input -->
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface">Session Code</span>
+            <div class="grid grid-cols-6 gap-2" role="group" aria-label="6-character session code">
+              <input type="text" maxlength="1" value="7" aria-label="Code character 1" class="otp-box w-full h-14 text-center rounded bg-surface-container-low border border-primary text-primary font-code text-code-lg uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <input type="text" maxlength="1" value="K" aria-label="Code character 2" class="otp-box w-full h-14 text-center rounded bg-surface-container-low border border-primary text-primary font-code text-code-lg uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <input type="text" maxlength="1" value="9" aria-label="Code character 3" class="otp-box w-full h-14 text-center rounded bg-surface-container-low border border-primary text-primary font-code text-code-lg uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <input type="text" maxlength="1" value="M" aria-label="Code character 4" class="otp-box w-full h-14 text-center rounded bg-surface-container-low border border-primary text-primary font-code text-code-lg uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <input type="text" maxlength="1" value="2" aria-label="Code character 5" class="otp-box w-full h-14 text-center rounded bg-surface-container-low border border-primary text-primary font-code text-code-lg uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <input type="text" maxlength="1" value="X" aria-label="Code character 6" class="otp-box w-full h-14 text-center rounded bg-surface-container-low border border-primary text-primary font-code text-code-lg uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">Enter the code shown on the projector.</p>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Submit Attendance</span>
+          </button>
+        </form>
+      </article>
+    </main>
+
+    <footer class="max-w-md w-full mx-auto text-center">
+      <p class="font-code text-code-sm text-on-surface-variant">&gt; CSEC ASTU • Block 508, Lab 304</p>
+    </footer>
+  </div>
+
+  <script>
+    const boxes = document.querySelectorAll('.otp-box');
+    boxes.forEach((box, idx) => {
+      box.addEventListener('input', (e) => {
+        e.target.value = e.target.value.toUpperCase();
+        if (e.target.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && idx > 0) boxes[idx - 1].focus();
+      });
+    });
+  </script>
+
+
+</body></html>

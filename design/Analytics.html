@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — CSEC ASTU CP Bootcamp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="580323a7dbfe663a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0F',
+        'surface-container-low': '#0E0E15',
+        'surface-container': '#12121A',
+        'surface-container-high': '#1A1A26',
+        'on-surface': '#F3EFF7',
+        'on-surface-variant': '#ACAAB1',
+        'outline': '#5F5D64',
+        'outline-variant': '#262636',
+        'primary': '#22F57A',
+        'on-primary': '#00210A',
+        'primary-container': '#003916',
+        'on-primary-container': '#64FF91',
+        'secondary': '#8B5CF6',
+        'on-secondary': '#0A0A0F',
+        'secondary-container': '#23005C',
+        'on-secondary-container': '#D0BCFF',
+        'error': '#FF4D6D',
+        'on-error': '#0A0A0F',
+        'error-container': '#40000F',
+        'on-error-container': '#FFB2B8',
+        'warning': '#F59E0B',
+        'on-warning': '#0A0A0F',
+        'warning-container': '#2A1700',
+        'on-warning-container': '#FFB95F',
+        'rank-newbie': '#929097',
+        'rank-pupil': '#22F57A',
+        'rank-specialist': '#22D3EE',
+        'rank-expert': '#60A5FA',
+        'rank-cm': '#C084FC',
+        'rank-master': '#FB923C',
+        'rank-gm': '#FF4D6D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '80px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'code-lg': ['28px', { lineHeight: '34px', letterSpacing: '2px', fontWeight: '700' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'verdict-pop': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'verdict-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'verdict-pop': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(172, 170, 177, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-dot-grid">
+
+    <!-- Left Sidebar (Exact Admin Shell Parity) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-surface-container border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between p-5 lg:min-h-screen">
+      <div class="flex flex-col gap-8">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-2">
+          <span class="font-code text-code-md text-primary">&gt;_</span>
+          <div>
+            <p class="font-title text-title-md text-on-surface">CSEC ASTU</p>
+            <p class="font-code text-label-sm text-on-surface-variant">admin-console</p>
+          </div>
+        </a>
+
+        <nav aria-label="Admin navigation" class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+            <span>Sessions</span>
+          </a>
+          <a href="#students-table" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span>Students</span>
+          </a>
+          <a href="../analytics/Analytics.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+            <span>Analytics</span>
+          </a>
+          <a href="../projector/ProjectorView.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cast</span>
+            <span>Projector</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center justify-between pt-4 border-t border-outline-variant">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span class="font-code text-code-sm text-on-surface-variant">Lab 304 Online</span>
+        </div>
+        <a href="../admin-login/AdminLogin.html" class="font-code text-code-sm text-on-surface-variant hover:text-error">Exit</a>
+      </div>
+    </aside>
+
+    <!-- Main Analytics Workspace -->
+    <main class="flex-1 p-6 lg:p-8 flex flex-col gap-6 max-w-6xl w-full mx-auto">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Cohort Attendance Analytics</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Track session retention, weekly trends, and student participation health.</p>
+        </div>
+        <span class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-code text-code-sm text-on-surface-variant">Fall 2026 • Weeks 01–06</span>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-variant">Avg Attendance Rate</span>
+          <span class="font-code text-headline-lg-mobile text-primary tabular-nums">84.2%</span>
+        </article>
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-variant">Total Check-Ins</span>
+          <span class="font-code text-headline-lg-mobile text-on-surface tabular-nums">1,140</span>
+        </article>
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-variant">5+ Session Streaks</span>
+          <span class="font-code text-headline-lg-mobile text-on-surface tabular-nums">38</span>
+        </article>
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-variant">At-Risk Students</span>
+          <span class="font-code text-headline-lg-mobile text-warning tabular-nums">6</span>
+        </article>
+      </section>
+
+      <!-- Bar Chart + Line Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Attendance Rate per Session (Bar Chart) -->
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">Attendance Rate per Session</h2>
+            <span class="font-code text-code-sm text-on-surface-variant">Last 6 sessions</span>
+          </div>
+          <div class="h-44 flex items-end justify-between gap-3 pt-4">
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <span class="font-code text-label-sm text-on-surface-variant tabular-nums">92%</span>
+              <div class="w-full bg-primary-container border border-primary rounded-t h-32"></div>
+              <span class="font-code text-label-sm text-on-surface-variant">S07</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <span class="font-code text-label-sm text-on-surface-variant tabular-nums">88%</span>
+              <div class="w-full bg-primary-container border border-primary rounded-t h-28"></div>
+              <span class="font-code text-label-sm text-on-surface-variant">S08</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <span class="font-code text-label-sm text-on-surface-variant tabular-nums">81%</span>
+              <div class="w-full bg-surface-container-high border border-outline-variant rounded-t h-24"></div>
+              <span class="font-code text-label-sm text-on-surface-variant">S09</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <span class="font-code text-label-sm text-on-surface-variant tabular-nums">85%</span>
+              <div class="w-full bg-primary-container border border-primary rounded-t h-28"></div>
+              <span class="font-code text-label-sm text-on-surface-variant">S10</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <span class="font-code text-label-sm text-on-surface-variant tabular-nums">79%</span>
+              <div class="w-full bg-surface-container-high border border-outline-variant rounded-t h-24"></div>
+              <span class="font-code text-label-sm text-on-surface-variant">S11</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <span class="font-code text-label-sm text-primary tabular-nums">86%</span>
+              <div class="w-full bg-primary rounded-t h-28"></div>
+              <span class="font-code text-label-sm text-primary">S12</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Attendance Trend Over Weeks (Line Chart) -->
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">Weekly Attendance Trend</h2>
+            <span class="font-code text-code-sm text-primary">+4.2% vs W05</span>
+          </div>
+          <svg viewBox="0 0 400 160" class="w-full h-44" role="img" aria-label="Weekly attendance trend line chart">
+            <line x1="20" y1="30" x2="380" y2="30" stroke="#262636" stroke-dasharray="4 4"></line>
+            <line x1="20" y1="80" x2="380" y2="80" stroke="#262636" stroke-dasharray="4 4"></line>
+            <line x1="20" y1="130" x2="380" y2="130" stroke="#262636" stroke-dasharray="4 4"></line>
+            <polyline fill="none" stroke="#22F57A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="30,45 100,52 170,68 240,56 310,64 370,40"></polyline>
+            <circle cx="30" cy="45" r="4" fill="#22F57A"></circle>
+            <circle cx="100" cy="52" r="4" fill="#22F57A"></circle>
+            <circle cx="170" cy="68" r="4" fill="#22F57A"></circle>
+            <circle cx="240" cy="56" r="4" fill="#22F57A"></circle>
+            <circle cx="310" cy="64" r="4" fill="#22F57A"></circle>
+            <circle cx="370" cy="40" r="5.5" fill="#22F57A"></circle>
+          </svg>
+        </article>
+      </div>
+
+      <!-- GitHub-Style Contribution Heatmap -->
+      <article class="bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-title text-title-lg text-on-surface">Cohort Attendance Heatmap</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Daily lab check-ins and mashup participation intensity across the semester.</p>
+          </div>
+          <div class="flex items-center gap-2 font-code text-label-sm text-on-surface-variant">
+            <span>Less</span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-surface-container-high"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-primary-container"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-primary"></span>
+            <span>More</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-1.5 overflow-x-auto py-1">
+          <div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-surface-container-high"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary"></div>
+          <div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-surface-container-high"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div>
+          <div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-surface-container-high"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary-container"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary"></div><div class="h-5 rounded-sm bg-primary"></div>
+        </div>
+      </article>
+
+      <!-- Sortable Students Table -->
+      <section id="students-table" class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+        <div class="p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-title text-title-lg text-on-surface">Student Attendance Roster</h2>
+          <span class="font-code text-code-sm text-on-surface-variant">Sorted by Attendance %</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-high border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Student</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">ID</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Attendance %</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Streak</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-title text-title-md text-on-surface">Abebe Kebede</td>
+                <td class="px-5 py-4 font-code text-code-sm text-on-surface-variant tabular-nums">UGR/23104/13</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">98%</td>
+                <td class="px-5 py-4 font-code text-code-md text-primary tabular-nums">12</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-code text-label-sm">Active</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-title text-title-md text-on-surface">Dawit Mekonnen</td>
+                <td class="px-5 py-4 font-code text-code-sm text-on-surface-variant tabular-nums">UGR/25412/14</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">92%</td>
+                <td class="px-5 py-4 font-code text-code-md text-primary tabular-nums">7</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-code text-label-sm">Active</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-title text-title-md text-on-surface">Samuel Tesfaye</td>
+                <td class="px-5 py-4 font-code text-code-sm text-on-surface-variant tabular-nums">UGR/26308/15</td>
+                <td class="px-5 py-4 font-code text-code-md text-warning tabular-nums">64%</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface-variant tabular-nums">1</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-code text-label-sm">At risk</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td class="px-5 py-4 font-title text-title-md text-on-surface">Meron Alemu</td>
+                <td class="px-5 py-4 font-code text-code-sm text-on-surface-variant tabular-nums">UGR/24552/14</td>
+                <td class="px-5 py-4 font-code text-code-md text-error tabular-nums">33%</td>
+                <td class="px-5 py-4 font-code text-code-md text-on-surface-variant tabular-nums">0</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-code text-label-sm">Inactive</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

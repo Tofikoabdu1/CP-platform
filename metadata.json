@@ -1,0 +1,8 @@
+{
+  "name": "CSEC ASTU CP Bootcamp",
+  "description": "Competitive programming bootcamp portal, rotating-code attendance check-in, live projector display, leaderboard, and cohort analytics for CSEC ASTU.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
