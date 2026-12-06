@@ -19,6 +19,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : 'http://localhost:3000')
+  ),
   title: 'CSEC ASTU Competitive Programming Bootcamp',
   description:
     'Competitive programming bootcamp portal, rotating-code attendance check-in, live projector display, leaderboard, and cohort analytics for CSEC ASTU.',
