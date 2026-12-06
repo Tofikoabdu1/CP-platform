@@ -33,9 +33,13 @@ export function AdminDashboardView() {
 
   const [sessionWeek, setSessionWeek] = useState('WEEK 1');
   const [topicName, setTopicName] = useState('Inputs, Outputs & Lists');
-  const [sessionDate, setSessionDate] = useState('2026-12-09');
+  const [sessionDate, setSessionDate] = useState(() =>
+    new Date().toISOString().slice(0, 10)
+  );
   const [duration, setDuration] = useState('90 min');
   const [copied, setCopied] = useState(false);
+  const [confirmStart, setConfirmStart] = useState(false);
+  const [isStartingSession, setIsStartingSession] = useState(false);
 
   const [probWeek, setProbWeek] = useState('WEEK 1');
   const [probTitle, setProbTitle] = useState('');
@@ -75,12 +79,21 @@ export function AdminDashboardView() {
 
   const handleStartSession = (e: React.FormEvent) => {
     e.preventDefault();
-    startNewSession({
+    if (isStartingSession) return;
+    setConfirmStart(true);
+  };
+
+  const handleConfirmStartSession = async () => {
+    if (isStartingSession) return;
+    setIsStartingSession(true);
+    await startNewSession({
       weekLabel: sessionWeek,
       topic: topicName,
       dateIso: sessionDate,
       duration,
     });
+    setIsStartingSession(false);
+    setConfirmStart(false);
   };
 
   const handleCopyCode = async () => {
@@ -189,13 +202,47 @@ export function AdminDashboardView() {
             <div className="md:col-span-2">
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors cursor-pointer"
+                disabled={isStartingSession}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors disabled:opacity-60 cursor-pointer"
               >
                 <Play className="w-[18px] h-[18px] fill-current" aria-hidden="true" />
-                <span>Start</span>
+                <span>{isStartingSession ? 'Starting...' : 'Start'}</span>
               </button>
             </div>
           </form>
+
+          {confirmStart ? (
+            <div className="p-4 rounded-[8px] bg-surface-container-low border border-warning/50 flex flex-wrap items-center justify-between gap-3">
+              <p className="font-body text-body-md text-on-surface">
+                Start{' '}
+                <span className="font-code text-primary">
+                  {sessionWeek}: {topicName}
+                </span>{' '}
+                on <span className="font-code">{sessionDate}</span>?
+                {session.isActive
+                  ? ' This will close the currently active session.'
+                  : ''}
+              </p>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  disabled={isStartingSession}
+                  onClick={() => setConfirmStart(false)}
+                  className="px-3 py-1.5 rounded-[8px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={isStartingSession}
+                  onClick={handleConfirmStartSession}
+                  className="px-3.5 py-1.5 rounded-[8px] bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container disabled:opacity-60 cursor-pointer"
+                >
+                  {isStartingSession ? 'Creating...' : 'Confirm Start'}
+                </button>
+              </div>
+            </div>
+          ) : null}
         </section>
 
         {/* Active Session + Live Check-In Feed */}

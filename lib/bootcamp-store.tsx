@@ -80,7 +80,7 @@ interface BootcampContextValue {
     topic: string;
     dateIso: string;
     duration: string;
-  }) => void;
+  }) => Promise<void>;
   toggleSessionActive: (active?: boolean) => void;
   rotateCodeNow: () => void;
   updateSettings: (settings: {
@@ -396,7 +396,7 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const startNewSession = useCallback(
-    (input: {
+    async (input: {
       weekLabel?: string;
       topic: string;
       dateIso: string;
@@ -445,19 +445,24 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       setSecondsRemaining(state.session.rotationInterval);
 
       if (APPS_SCRIPT_URL) {
-        void postToSheet({
-          action: 'startSession',
-          passphrase: ADMIN_PASSPHRASE,
-          weekLabel: nextWeekLabel,
-          topic: cleanTopic,
-          dateLabel,
-          dateIso,
-          duration,
-          location: state.session.location,
-          capacity: state.session.capacity,
-          rotationInterval: state.session.rotationInterval,
-          code: nextCode,
-        }).then(() => refreshFromSheet());
+        try {
+          await postToSheet({
+            action: 'startSession',
+            passphrase: ADMIN_PASSPHRASE,
+            weekLabel: nextWeekLabel,
+            topic: cleanTopic,
+            dateLabel,
+            dateIso,
+            duration,
+            location: state.session.location,
+            capacity: state.session.capacity,
+            rotationInterval: state.session.rotationInterval,
+            code: nextCode,
+          });
+          await refreshFromSheet();
+        } catch {
+          // Keep optimistic state if offline
+        }
       }
     },
     [
