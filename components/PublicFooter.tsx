@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface PublicFooterProps {
   showAdminLink?: boolean;
@@ -9,11 +10,14 @@ export function PublicFooter({ showAdminLink = true }: PublicFooterProps) {
     <footer className="border-t border-outline-variant bg-surface-container-low">
       <div className="max-w-6xl mx-auto px-gutter-lg py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2">
-            <span className="font-code text-code-md text-primary">&gt;_</span>
-            <span className="font-title text-title-md text-on-surface">
-              CSEC ASTU
-            </span>
+          <div className="flex items-center gap-3">
+            <Image
+              src="/csec-logo.png"
+              alt="CSEC ASTU"
+              width={60}
+              height={40}
+              className="h-10 w-auto object-contain shrink-0"
+            />
           </div>
           <p className="font-body text-body-md text-on-surface-variant">
             Computer Science &amp; Engineering Club • Adama Science and

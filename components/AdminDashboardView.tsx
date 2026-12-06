@@ -6,11 +6,14 @@ import { motion } from 'motion/react';
 import {
   Check,
   Copy,
+  ExternalLink,
   Maximize2,
+  Pencil,
   Play,
   PlusCircle,
   RefreshCw,
   StopCircle,
+  Trash2,
 } from 'lucide-react';
 import { useBootcamp } from '@/lib/bootcamp-store';
 import { AdminSidebar } from './AdminSidebar';
@@ -29,6 +32,8 @@ export function AdminDashboardView() {
     toggleSessionActive,
     rotateCodeNow,
     addProblem,
+    updateProblem,
+    deleteProblem,
   } = useBootcamp();
 
   const [sessionWeek, setSessionWeek] = useState('WEEK 1');
@@ -46,33 +51,83 @@ export function AdminDashboardView() {
   const [probPlatform, setProbPlatform] = useState('Codeforces');
   const [probUrl, setProbUrl] = useState('');
   const [probDifficulty, setProbDifficulty] = useState('Easy');
+  const [editingProbId, setEditingProbId] = useState<string | null>(null);
+  const [deletingProbId, setDeletingProbId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [addingProb, setAddingProb] = useState(false);
   const [probFeedback, setProbFeedback] = useState<{
     ok: boolean;
     text: string;
   } | null>(null);
 
+  const resetProblemForm = () => {
+    setEditingProbId(null);
+    setProbWeek('WEEK 1');
+    setProbTitle('');
+    setProbPlatform('Codeforces');
+    setProbUrl('');
+    setProbDifficulty('Easy');
+  };
+
+  const handleEditProblemClick = (p: (typeof problems)[number]) => {
+    setEditingProbId(p.id);
+    setProbWeek(p.week);
+    setProbTitle(p.title);
+    setProbPlatform(p.platform);
+    setProbUrl(p.url);
+    setProbDifficulty(p.difficulty);
+    setProbFeedback(null);
+  };
+
+  const handleDeleteProblem = async (id: string) => {
+    setDeletingProbId(id);
+    setProbFeedback(null);
+    const res = await deleteProblem(id);
+    setDeletingProbId(null);
+    setConfirmDeleteId(null);
+    if (res.ok) {
+      if (editingProbId === id) resetProblemForm();
+      setProbFeedback({ ok: true, text: 'Problem deleted from Google Sheets.' });
+    } else {
+      setProbFeedback({
+        ok: false,
+        text: res.message || 'Could not delete problem.',
+      });
+    }
+  };
+
   const handleAddProblem = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!probTitle.trim() || !probUrl.trim() || addingProb) return;
     setAddingProb(true);
     setProbFeedback(null);
-    const res = await addProblem({
+
+    const payload = {
       week: probWeek,
       title: probTitle.trim(),
       platform: probPlatform,
       url: probUrl.trim(),
       difficulty: probDifficulty,
-    });
+    };
+
+    const res = editingProbId
+      ? await updateProblem({ id: editingProbId, ...payload })
+      : await addProblem(payload);
+
     setAddingProb(false);
     if (res.ok) {
-      setProbTitle('');
-      setProbUrl('');
-      setProbFeedback({ ok: true, text: 'Problem added to Google Sheets.' });
+      const wasEdit = Boolean(editingProbId);
+      resetProblemForm();
+      setProbFeedback({
+        ok: true,
+        text: wasEdit
+          ? 'Problem updated in Google Sheets.'
+          : 'Problem added to Google Sheets.',
+      });
     } else {
       setProbFeedback({
         ok: false,
-        text: res.message || 'Could not add problem.',
+        text: res.message || 'Could not save problem.',
       });
     }
   };
@@ -584,10 +639,113 @@ export function AdminDashboardView() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors disabled:opacity-60 cursor-pointer"
               >
                 <PlusCircle className="w-4 h-4" aria-hidden="true" />
-                <span>{addingProb ? 'Adding...' : 'Add Problem'}</span>
+                <span>
+                  {addingProb
+                    ? 'Saving...'
+                    : editingProbId
+                      ? 'Save Changes'
+                      : 'Add Problem'}
+                </span>
               </button>
+              {editingProbId ? (
+                <button
+                  type="button"
+                  onClick={resetProblemForm}
+                  className="px-3.5 py-2.5 rounded-[8px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer"
+                >
+                  Cancel Edit
+                </button>
+              ) : null}
             </div>
           </form>
+
+          {/* Existing Practice Problems List */}
+          {problems.length > 0 ? (
+            <div className="pt-4 border-t border-outline-variant flex flex-col gap-2.5">
+              <span className="font-code text-label-sm text-on-surface-variant uppercase">
+                Active Problems ({problems.length})
+              </span>
+              <ul className="flex flex-col gap-2">
+                {problems.map((p) => {
+                  const isEditing = editingProbId === p.id;
+                  const isConfirmingDel = confirmDeleteId === p.id;
+                  const isDeleting = deletingProbId === p.id;
+                  return (
+                    <li
+                      key={p.id}
+                      className={`p-3.5 rounded-[8px] border flex flex-wrap items-center justify-between gap-3 ${
+                        isEditing
+                          ? 'bg-primary-container/30 border-primary'
+                          : 'bg-surface-container-low border-outline-variant'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                        <span className="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-code text-label-sm text-primary shrink-0">
+                          {p.week}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-code text-label-sm shrink-0">
+                          {p.platform}
+                        </span>
+                        <span className="font-code text-label-sm text-on-surface-variant shrink-0">
+                          {p.difficulty}
+                        </span>
+                        <a
+                          href={p.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-title text-title-md text-on-surface hover:text-primary truncate"
+                        >
+                          <span className="truncate">{p.title}</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleEditProblemClick(p)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary font-code text-label-sm cursor-pointer"
+                        >
+                          <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Edit</span>
+                        </button>
+
+                        {isConfirmingDel ? (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={isDeleting}
+                              onClick={() => handleDeleteProblem(p.id)}
+                              className="px-2.5 py-1.5 rounded-[6px] bg-error text-on-error font-code text-label-sm disabled:opacity-60 cursor-pointer"
+                            >
+                              {isDeleting ? 'Deleting...' : 'Confirm'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isDeleting}
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="px-2 py-1.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(p.id)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-error hover:border-error font-code text-label-sm cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Delete</span>
+                          </button>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : null}
         </section>
       </main>
     </div>

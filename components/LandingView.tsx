@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   motion,
   useMotionValue,
@@ -76,13 +77,32 @@ export function LandingView() {
               transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
               className="lg:col-span-7 flex flex-col gap-gutter-lg"
             >
+              <div className="flex flex-wrap items-center gap-4">
+                <Image
+                  src="/csec-logo.png"
+                  alt="CSEC ASTU"
+                  width={108}
+                  height={72}
+                  priority
+                  className="h-16 w-auto object-contain shrink-0 drop-shadow-[0_0_16px_rgba(34,245,122,0.22)]"
+                />
+                <div className="flex flex-col border-l border-outline-variant pl-4">
+                  <span className="font-code text-code-sm md:text-code-md text-primary uppercase tracking-wider">
+                    Competitive Programming
+                  </span>
+                  <span className="font-title text-title-md text-on-surface-variant">
+                    Bootcamp Portal
+                  </span>
+                </div>
+              </div>
+
               <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-container border border-outline-variant">
                 <span
                   className="w-2 h-2 rounded-full bg-primary shrink-0"
                   aria-hidden="true"
                 />
                 <span className="font-code text-code-sm text-on-surface-variant">
-                  Adama Science &amp; Technology University • Fall Cohort
+                  Adama Science &amp; Technology University • 4-Week Cohort
                 </span>
               </div>
 
@@ -355,11 +375,10 @@ export function LandingView() {
                     </div>
                   </div>
                   <span
-                    className={`px-2.5 py-1 rounded-full font-code text-label-sm whitespace-nowrap shrink-0 ${
-                      week.level === 'Contest Pro'
-                        ? 'bg-primary-container text-on-primary-container'
-                        : 'bg-surface-container-high border border-outline-variant text-on-surface-variant'
-                    }`}
+                    className={`px-2.5 py-1 rounded-full font-code text-label-sm whitespace-nowrap shrink-0 ${week.level === 'Contest Pro'
+                      ? 'bg-primary-container text-on-primary-container'
+                      : 'bg-surface-container-high border border-outline-variant text-on-surface-variant'
+                      }`}
                   >
                     {week.level}
                   </span>
@@ -487,16 +506,14 @@ export function LandingView() {
                           className="hover:bg-surface-container-high transition-colors duration-state-change"
                         >
                           <td
-                            className={`px-5 py-3.5 font-code text-code-md tabular-nums ${
-                              isFirst ? 'text-primary' : 'text-on-surface'
-                            }`}
+                            className={`px-5 py-3.5 font-code text-code-md tabular-nums ${isFirst ? 'text-primary' : 'text-on-surface'
+                              }`}
                           >
                             {rankLabel}
                           </td>
                           <td
-                            className={`px-5 py-3.5 font-code text-code-md ${
-                              isFirst ? 'text-primary' : 'text-on-surface'
-                            }`}
+                            className={`px-5 py-3.5 font-code text-code-md ${isFirst ? 'text-primary' : 'text-on-surface'
+                              }`}
                           >
                             {student.name || student.handle}
                           </td>
@@ -625,9 +642,8 @@ export function LandingView() {
                   >
                     <span>{item.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-on-surface-variant shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-primary' : ''
-                      }`}
+                      className={`w-5 h-5 text-on-surface-variant shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''
+                        }`}
                       aria-hidden="true"
                     />
                   </button>

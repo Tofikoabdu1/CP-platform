@@ -105,6 +105,15 @@ interface BootcampContextValue {
     url: string;
     difficulty: string;
   }) => Promise<{ ok: boolean; message?: string }>;
+  updateProblem: (input: {
+    id: string;
+    week: string;
+    title: string;
+    platform: string;
+    url: string;
+    difficulty: string;
+  }) => Promise<{ ok: boolean; message?: string }>;
+  deleteProblem: (id: string) => Promise<{ ok: boolean; message?: string }>;
   refreshFromSheet: () => Promise<void>;
   isSheetSynced: boolean;
   resetDemoState: () => void;
@@ -806,6 +815,83 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
     [postToSheet, refreshFromSheet]
   );
 
+  const updateProblem = useCallback(
+    async (input: {
+      id: string;
+      week: string;
+      title: string;
+      platform: string;
+      url: string;
+      difficulty: string;
+    }): Promise<{ ok: boolean; message?: string }> => {
+      if (!APPS_SCRIPT_URL) {
+        setState((curr) => ({
+          ...curr,
+          problems: curr.problems.map((p) =>
+            p.id === input.id ? { ...p, ...input } : p
+          ),
+        }));
+        return { ok: true };
+      }
+      try {
+        const res = (await postToSheet({
+          action: 'updateProblem',
+          passphrase: ADMIN_PASSPHRASE,
+          ...input,
+        })) as { ok?: boolean; message?: string } | null;
+
+        if (res?.ok) {
+          await refreshFromSheet();
+          return { ok: true };
+        }
+        return {
+          ok: false,
+          message: res?.message || 'Could not update problem.',
+        };
+      } catch {
+        return {
+          ok: false,
+          message: 'Could not reach Google Sheets. Please try again.',
+        };
+      }
+    },
+    [postToSheet, refreshFromSheet]
+  );
+
+  const deleteProblem = useCallback(
+    async (id: string): Promise<{ ok: boolean; message?: string }> => {
+      if (!APPS_SCRIPT_URL) {
+        setState((curr) => ({
+          ...curr,
+          problems: curr.problems.filter((p) => p.id !== id),
+        }));
+        return { ok: true };
+      }
+      try {
+        const res = (await postToSheet({
+          action: 'deleteProblem',
+          passphrase: ADMIN_PASSPHRASE,
+          id,
+        })) as { ok?: boolean; message?: string } | null;
+
+        if (res?.ok) {
+          await refreshFromSheet();
+          return { ok: true };
+        }
+        return {
+          ok: false,
+          message: res?.message || 'Could not delete problem.',
+        };
+      } catch {
+        return {
+          ok: false,
+          message: 'Could not reach Google Sheets. Please try again.',
+        };
+      }
+    },
+    [postToSheet, refreshFromSheet]
+  );
+
   const resetDemoState = useCallback(() => {
     setState(DEFAULT_PERSISTED);
     setSecondsRemaining(165);
@@ -866,6 +952,8 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       submitCheckIn,
       submitProblemSolution,
       addProblem,
+      updateProblem,
+      deleteProblem,
       refreshFromSheet,
       isSheetSynced,
       resetDemoState,
@@ -895,6 +983,8 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       submitCheckIn,
       submitProblemSolution,
       addProblem,
+      updateProblem,
+      deleteProblem,
       refreshFromSheet,
       isSheetSynced,
       resetDemoState,

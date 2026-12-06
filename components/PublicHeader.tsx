@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 
 interface PublicHeaderProps {
@@ -42,14 +43,17 @@ export function PublicHeader({ activePage = 'home' }: PublicHeaderProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
         <Link
           href={isHome ? '#top' : '/'}
-          className="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+          className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
         >
-          <span className="font-code text-code-md text-primary">&gt;_</span>
-          <span className="font-code text-code-sm sm:text-code-md text-on-surface whitespace-nowrap">
-            csec/cp-bootcamp
-          </span>
-          <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-code text-label-sm text-on-surface-variant whitespace-nowrap">
-            CSEC ASTU
+          <Image
+            src="/csec-logo.png"
+            alt="CSEC ASTU"
+            width={54}
+            height={36}
+            className="h-9 w-auto object-contain shrink-0"
+          />
+          <span className="hidden sm:inline font-code text-code-sm text-primary whitespace-nowrap">
+            / cp-bootcamp
           </span>
         </Link>
 
