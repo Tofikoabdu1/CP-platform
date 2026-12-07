@@ -1,15 +1,22 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ArrowUpDown } from 'lucide-react';
+import { ArrowUpDown, Search } from 'lucide-react';
 import { useBootcamp } from '@/lib/bootcamp-store';
 import { AdminSidebar } from './AdminSidebar';
 
-type RosterSortKey = 'name' | 'id' | 'attendancePct' | 'streak' | 'status';
+type RosterSortKey =
+  | 'name'
+  | 'id'
+  | 'solved'
+  | 'attendancePct'
+  | 'streak'
+  | 'status';
 
 const SORT_LABELS: Record<RosterSortKey, string> = {
   name: 'Student',
   id: 'ID',
+  solved: 'Solved',
   attendancePct: 'Attendance %',
   streak: 'Streak',
   status: 'Status',
@@ -18,6 +25,7 @@ const SORT_LABELS: Record<RosterSortKey, string> = {
 export function AnalyticsView() {
   const {
     roster,
+    problems,
     totalCheckIns,
     sessionMetrics,
     weeklyTrend,
@@ -25,17 +33,25 @@ export function AnalyticsView() {
   } = useBootcamp();
   const [sortKey, setSortKey] = useState<RosterSortKey>('attendancePct');
   const [sortAsc, setSortAsc] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [hoveredBar, setHoveredBar] = useState<string | null>(null);
   const [hoveredPoint, setHoveredPoint] = useState<string | null>(null);
   const [hoveredCellIdx, setHoveredCellIdx] = useState<number | null>(null);
 
   const sortedRoster = useMemo(() => {
-    const copy = [...roster];
+    const q = searchQuery.trim().toLowerCase();
+    const copy = q
+      ? roster.filter(
+          (s) =>
+            s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q)
+        )
+      : [...roster];
     const statusOrder = { Active: 0, 'At risk': 1, Inactive: 2 };
     copy.sort((a, b) => {
       let cmp = 0;
       if (sortKey === 'name') cmp = a.name.localeCompare(b.name);
       else if (sortKey === 'id') cmp = a.id.localeCompare(b.id);
+      else if (sortKey === 'solved') cmp = a.solved - b.solved;
       else if (sortKey === 'attendancePct')
         cmp = a.attendancePct - b.attendancePct;
       else if (sortKey === 'streak') cmp = a.streak - b.streak;
@@ -44,7 +60,7 @@ export function AnalyticsView() {
       return sortAsc ? cmp : -cmp;
     });
     return copy;
-  }, [roster, sortAsc, sortKey]);
+  }, [roster, searchQuery, sortAsc, sortKey]);
 
   const handleSort = (key: RosterSortKey) => {
     if (sortKey === key) {
@@ -334,12 +350,27 @@ export function AnalyticsView() {
           className="bg-surface-container border border-outline-variant rounded-lg overflow-hidden"
         >
           <div className="p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-title text-title-lg text-on-surface">
-              Student Attendance Roster
-            </h2>
-            <span className="font-code text-code-sm text-on-surface-variant">
-              Sorted by {SORT_LABELS[sortKey]}
-            </span>
+            <div className="flex flex-col gap-0.5">
+              <h2 className="font-title text-title-lg text-on-surface">
+                Student Attendance &amp; Progress Roster
+              </h2>
+              <span className="font-code text-code-sm text-on-surface-variant">
+                Sorted by {SORT_LABELS[sortKey]} • {sortedRoster.length} shown
+              </span>
+            </div>
+            <label className="relative flex items-center">
+              <Search
+                className="w-4 h-4 text-on-surface-variant absolute left-3 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search student or ID..."
+                className="pl-9 pr-3 py-2 rounded-[8px] bg-surface-container-low border border-outline-variant text-on-surface font-code text-code-sm placeholder:text-on-surface-variant focus:border-primary focus:outline-none w-60"
+              />
+            </label>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -349,6 +380,7 @@ export function AnalyticsView() {
                     [
                       'name',
                       'id',
+                      'solved',
                       'attendancePct',
                       'streak',
                       'status',
@@ -402,6 +434,9 @@ export function AnalyticsView() {
                       </td>
                       <td className="px-5 py-4 font-code text-code-sm text-on-surface-variant tabular-nums">
                         {student.id}
+                      </td>
+                      <td className="px-5 py-4 font-code text-code-md text-primary tabular-nums whitespace-nowrap">
+                        {student.solved} / {problems.length}
                       </td>
                       <td
                         className={`px-5 py-4 font-code text-code-md tabular-nums ${pctColor}`}
