@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import {
   Check,
+  ChevronDown,
   Copy,
   ExternalLink,
   Maximize2,
@@ -14,6 +15,7 @@ import {
   RefreshCw,
   StopCircle,
   Trash2,
+  Users,
 } from 'lucide-react';
 import { useBootcamp } from '@/lib/bootcamp-store';
 import { AdminSidebar } from './AdminSidebar';
@@ -28,12 +30,15 @@ export function AdminDashboardView() {
     presentCount,
     feed,
     problems,
+    submissions,
+    leaderboard,
     startNewSession,
     toggleSessionActive,
     rotateCodeNow,
     addProblem,
     updateProblem,
     deleteProblem,
+    rejectSubmission,
   } = useBootcamp();
 
   const [sessionWeek, setSessionWeek] = useState('WEEK 1');
@@ -52,13 +57,52 @@ export function AdminDashboardView() {
   const [probUrl, setProbUrl] = useState('');
   const [probDifficulty, setProbDifficulty] = useState('Easy');
   const [editingProbId, setEditingProbId] = useState<string | null>(null);
+  const [expandedSolversProbId, setExpandedSolversProbId] = useState<
+    string | null
+  >(null);
   const [deletingProbId, setDeletingProbId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [confirmRejectKey, setConfirmRejectKey] = useState<string | null>(null);
+  const [rejectingKey, setRejectingKey] = useState<string | null>(null);
   const [addingProb, setAddingProb] = useState(false);
   const [probFeedback, setProbFeedback] = useState<{
     ok: boolean;
     text: string;
   } | null>(null);
+
+  const solversByProblemId = useMemo(() => {
+    const nameById = new Map<string, string>();
+    for (const st of leaderboard) {
+      nameById.set(st.id.toUpperCase(), st.name);
+    }
+
+    const map = new Map<
+      string,
+      Array<{
+        studentId: string;
+        name: string;
+        dateEat: string;
+        submissionUrl: string;
+      }>
+    >();
+
+    for (const sub of submissions) {
+      if (!sub.problemId || !sub.studentId) continue;
+      let list = map.get(sub.problemId);
+      if (!list) {
+        list = [];
+        map.set(sub.problemId, list);
+      }
+      if (list.some((item) => item.studentId === sub.studentId)) continue;
+      list.push({
+        studentId: sub.studentId,
+        name: nameById.get(sub.studentId.toUpperCase()) || sub.studentId,
+        dateEat: sub.dateEat,
+        submissionUrl: sub.submissionUrl,
+      });
+    }
+    return map;
+  }, [leaderboard, submissions]);
 
   const resetProblemForm = () => {
     setEditingProbId(null);
@@ -92,6 +136,29 @@ export function AdminDashboardView() {
       setProbFeedback({
         ok: false,
         text: res.message || 'Could not delete problem.',
+      });
+    }
+  };
+
+  const handleRejectSubmission = async (
+    studentId: string,
+    problemId: string
+  ) => {
+    const key = `${problemId}::${studentId}`;
+    setRejectingKey(key);
+    setProbFeedback(null);
+    const res = await rejectSubmission(studentId, problemId);
+    setRejectingKey(null);
+    setConfirmRejectKey(null);
+    if (res.ok) {
+      setProbFeedback({
+        ok: true,
+        text: `Rejected submission for ${studentId}.`,
+      });
+    } else {
+      setProbFeedback({
+        ok: false,
+        text: res.message || 'Could not reject submission.',
       });
     }
   };
@@ -670,76 +737,192 @@ export function AdminDashboardView() {
                   const isEditing = editingProbId === p.id;
                   const isConfirmingDel = confirmDeleteId === p.id;
                   const isDeleting = deletingProbId === p.id;
+                  const solvers = solversByProblemId.get(p.id) ?? [];
+                  const isSolversOpen = expandedSolversProbId === p.id;
                   return (
                     <li
                       key={p.id}
-                      className={`p-3.5 rounded-[8px] border flex flex-wrap items-center justify-between gap-3 ${
+                      className={`p-3.5 rounded-[8px] border flex flex-col gap-3 ${
                         isEditing
                           ? 'bg-primary-container/30 border-primary'
                           : 'bg-surface-container-low border-outline-variant'
                       }`}
                     >
-                      <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                        <span className="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-code text-label-sm text-primary shrink-0">
-                          {p.week}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-code text-label-sm shrink-0">
-                          {p.platform}
-                        </span>
-                        <span className="font-code text-label-sm text-on-surface-variant shrink-0">
-                          {p.difficulty}
-                        </span>
-                        <a
-                          href={p.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-title text-title-md text-on-surface hover:text-primary truncate"
-                        >
-                          <span className="truncate">{p.title}</span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        </a>
-                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                          <span className="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-code text-label-sm text-primary shrink-0">
+                            {p.week}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-code text-label-sm shrink-0">
+                            {p.platform}
+                          </span>
+                          <span className="font-code text-label-sm text-on-surface-variant shrink-0">
+                            {p.difficulty}
+                          </span>
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-title text-title-md text-on-surface hover:text-primary truncate"
+                          >
+                            <span className="truncate">{p.title}</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                          </a>
+                        </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => handleEditProblemClick(p)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary font-code text-label-sm cursor-pointer"
-                        >
-                          <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Edit</span>
-                        </button>
-
-                        {isConfirmingDel ? (
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              disabled={isDeleting}
-                              onClick={() => handleDeleteProblem(p.id)}
-                              className="px-2.5 py-1.5 rounded-[6px] bg-error text-on-error font-code text-label-sm disabled:opacity-60 cursor-pointer"
-                            >
-                              {isDeleting ? 'Deleting...' : 'Confirm'}
-                            </button>
-                            <button
-                              type="button"
-                              disabled={isDeleting}
-                              onClick={() => setConfirmDeleteId(null)}
-                              className="px-2 py-1.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm cursor-pointer"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        ) : (
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
                           <button
                             type="button"
-                            onClick={() => setConfirmDeleteId(p.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-error hover:border-error font-code text-label-sm cursor-pointer"
+                            onClick={() =>
+                              setExpandedSolversProbId(
+                                isSolversOpen ? null : p.id
+                              )
+                            }
+                            aria-expanded={isSolversOpen}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] border font-code text-label-sm cursor-pointer transition-colors ${
+                              isSolversOpen
+                                ? 'bg-primary-container text-on-primary-container border-primary'
+                                : 'bg-surface-container-high border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary'
+                            }`}
                           >
-                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Delete</span>
+                            <Users className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Solvers ({solvers.length})</span>
+                            <ChevronDown
+                              className={`w-3.5 h-3.5 transition-transform ${
+                                isSolversOpen ? 'rotate-180' : ''
+                              }`}
+                              aria-hidden="true"
+                            />
                           </button>
-                        )}
+
+                          <button
+                            type="button"
+                            onClick={() => handleEditProblemClick(p)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary font-code text-label-sm cursor-pointer"
+                          >
+                            <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Edit</span>
+                          </button>
+
+                          {isConfirmingDel ? (
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                disabled={isDeleting}
+                                onClick={() => handleDeleteProblem(p.id)}
+                                className="px-2.5 py-1.5 rounded-[6px] bg-error text-on-error font-code text-label-sm disabled:opacity-60 cursor-pointer"
+                              >
+                                {isDeleting ? 'Deleting...' : 'Confirm'}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isDeleting}
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="px-2 py-1.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(p.id)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-error hover:border-error font-code text-label-sm cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Delete</span>
+                            </button>
+                          )}
+                        </div>
                       </div>
+
+                      {isSolversOpen ? (
+                        <div className="pt-3 border-t border-outline-variant">
+                          {solvers.length === 0 ? (
+                            <p className="font-code text-code-sm text-on-surface-variant">
+                              No verified student submissions for this problem
+                              yet.
+                            </p>
+                          ) : (
+                            <ul className="divide-y divide-outline-variant">
+                              {solvers.map((s) => {
+                                const rejectKey = `${p.id}::${s.studentId}`;
+                                const isConfirmingReject =
+                                  confirmRejectKey === rejectKey;
+                                const isRejecting = rejectingKey === rejectKey;
+                                return (
+                                  <li
+                                    key={`${p.id}-${s.studentId}`}
+                                    className="py-2 flex flex-wrap items-center justify-between gap-2 text-sm"
+                                  >
+                                    <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                                      <span className="font-title text-title-md text-on-surface">
+                                        {s.name}
+                                      </span>
+                                      <span className="font-code text-code-sm text-on-surface-variant tabular-nums">
+                                        {s.studentId}
+                                      </span>
+                                      {s.dateEat ? (
+                                        <span className="font-code text-label-sm text-outline">
+                                          • {s.dateEat}
+                                        </span>
+                                      ) : null}
+                                    </div>
+                                    <div className="flex items-center gap-3 shrink-0">
+                                      <a
+                                        href={s.submissionUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 font-code text-code-sm text-primary hover:underline"
+                                      >
+                                        <span>View submission</span>
+                                        <ExternalLink className="w-3.5 h-3.5" />
+                                      </a>
+                                      {isConfirmingReject ? (
+                                        <div className="flex items-center gap-1.5">
+                                          <button
+                                            type="button"
+                                            disabled={isRejecting}
+                                            onClick={() =>
+                                              handleRejectSubmission(
+                                                s.studentId,
+                                                p.id
+                                              )
+                                            }
+                                            className="px-2 py-1 rounded-[6px] bg-error text-on-error font-code text-label-sm disabled:opacity-60 cursor-pointer"
+                                          >
+                                            {isRejecting ? 'Rejecting...' : 'Confirm'}
+                                          </button>
+                                          <button
+                                            type="button"
+                                            disabled={isRejecting}
+                                            onClick={() =>
+                                              setConfirmRejectKey(null)
+                                            }
+                                            className="px-2 py-1 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant font-code text-label-sm cursor-pointer"
+                                          >
+                                            Cancel
+                                          </button>
+                                        </div>
+                                      ) : (
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            setConfirmRejectKey(rejectKey)
+                                          }
+                                          className="px-2 py-1 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-error hover:border-error font-code text-label-sm cursor-pointer"
+                                        >
+                                          Reject
+                                        </button>
+                                      )}
+                                    </div>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        </div>
+                      ) : null}
                     </li>
                   );
                 })}

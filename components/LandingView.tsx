@@ -11,18 +11,13 @@ import {
 } from 'motion/react';
 import {
   ArrowRight,
-  Award,
-  BookOpen,
+  ArrowUpRight,
   CheckCircle2,
   ChevronDown,
-  Code2,
-  Database,
   Flame,
   MapPin,
   ScanQrCode,
   Terminal,
-  Trophy,
-  Users,
 } from 'lucide-react';
 import { CURRICULUM_WEEKS, FAQ_ITEMS } from '@/lib/bootcamp-data';
 import { useBootcamp } from '@/lib/bootcamp-store';
@@ -30,14 +25,74 @@ import { PublicHeader } from './PublicHeader';
 import { PublicFooter } from './PublicFooter';
 import { Hero3DBackground } from './Hero3DBackground';
 
+const ABOUT_TRACKS = [
+  {
+    id: '01',
+    cmd: './fundamentals --cpp-stl',
+    label: 'First Algorithm to Contest Ready',
+    summary:
+      'Build rock-solid foundations in I/O, strings, 2D grids, hash maps, and two pointers before scaling up to contest speed.',
+    tags: ['stdin/stdout', 'lists & grids', 'complexity'],
+  },
+  {
+    id: '02',
+    cmd: './community --astu-pods',
+    label: 'Open to All ASTU Students',
+    summary:
+      'Freshmen and senior CSE/SE students collaborate in peer-mentored lab pods with live debugging and editorial walkthroughs.',
+    tags: ['peer-mentored', 'live debugging', 'lab-10'],
+  },
+  {
+    id: '03',
+    cmd: './icpc --etcpc-ready',
+    label: 'EtCPC & Technical Interviews',
+    summary:
+      'Sharpen algorithmic intuition under timer pressure for ICPC-style regional contests and global engineering interviews.',
+    tags: ['etcpc-prep', 'problem-solving', 'interviews'],
+  },
+] as const;
+
+const RESOURCE_ENTRIES = [
+  {
+    perms: 'drwxr-xr-x',
+    slug: 'codeforces-astu',
+    title: 'Codeforces ASTU',
+    desc: 'Official club group for practice mashups and Div 2/3 ladders.',
+    href: 'https://codeforces.com',
+  },
+  {
+    perms: 'drwxr-xr-x',
+    slug: 'cses-problemset',
+    title: 'CSES Problem Set',
+    desc: '300 classic algorithmic tasks covering DP, graphs, and trees.',
+    href: 'https://cses.fi/problemset/',
+  },
+  {
+    perms: '-r--r--r--',
+    slug: 'cp-algorithms',
+    title: 'CP-Algorithms',
+    desc: 'Reference implementations and complexity proofs in C++.',
+    href: 'https://cp-algorithms.com',
+  },
+  {
+    perms: 'drwxr-xr-x',
+    slug: 'etcpc-archive',
+    title: 'EtCPC Archive',
+    desc: 'Past Ethiopian Collegiate Programming Contest problem sets.',
+    href: 'https://icpc.global',
+  },
+] as const;
+
 export function LandingView() {
   const { leaderboard, sessionMetrics, problems } = useBootcamp();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [activeAboutIdx, setActiveAboutIdx] = useState<number>(0);
   const topFive = leaderboard.slice(0, 5);
   const totalStudents = leaderboard.length;
   const totalSessions = sessionMetrics.length;
   const totalSolved = leaderboard.reduce((sum, s) => sum + (s.solved || 0), 0);
   const totalProblems = problems.length;
+  const currentAbout = ABOUT_TRACKS[activeAboutIdx];
 
   const cardMouseX = useMotionValue(0);
   const cardMouseY = useMotionValue(0);
@@ -226,45 +281,77 @@ export function LandingView() {
           </div>
         </section>
 
-        {/* Stats Strip */}
+        {/* Live Cohort Telemetry Strip + Orbital CSS Core */}
         <section className="border-b border-outline-variant bg-surface-container-low">
-          <div className="max-w-6xl mx-auto px-gutter-lg py-10 grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
-            <div className="flex flex-col gap-1">
-              <span className="font-code text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">
-                {totalStudents}
-              </span>
-              <span className="font-body text-body-md text-on-surface-variant">
-                ASTU students enrolled
-              </span>
+          <div className="max-w-6xl mx-auto px-gutter-lg py-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="flex items-center gap-5 shrink-0">
+              {/* Pure-CSS Concentric Orbital Core */}
+              <div
+                className="relative w-20 h-20 flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <div className="absolute inset-0 rounded-full border border-dashed border-primary/45 orbital-ring-cw">
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_#22F57A]" />
+                </div>
+                <div className="absolute inset-2.5 rounded-full border border-on-surface/30 orbital-ring-ccw">
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-on-surface shadow-[0_0_8px_rgba(243,239,247,0.7)]" />
+                </div>
+                <div className="absolute inset-5 rounded-full border border-dotted border-primary/60 orbital-ring-fast" />
+                <div className="w-7 h-7 rounded-full bg-surface-container border border-primary/60 flex items-center justify-center font-code text-label-sm text-primary">
+                  &gt;_
+                </div>
+              </div>
+              <div className="flex flex-col">
+                <span className="font-code text-label-sm text-primary uppercase tracking-wider">
+                  CSEC ASTU • 4-Week Track
+                </span>
+                <span className="font-title text-title-md text-on-surface">
+                  Live Bootcamp Standings
+                </span>
+                <span className="font-code text-code-sm text-on-surface-variant">
+                  cohort: <span className="text-primary">active</span>
+                </span>
+              </div>
             </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-code text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">
-                {totalSessions}
-              </span>
-              <span className="font-body text-body-md text-on-surface-variant">
-                Bootcamp sessions
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-code text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">
-                {totalSolved.toLocaleString()}
-              </span>
-              <span className="font-body text-body-md text-on-surface-variant">
-                Judge problems solved
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-code text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">
-                {totalProblems}
-              </span>
-              <span className="font-body text-body-md text-on-surface-variant">
-                Practice sheet problems
-              </span>
+
+            <div className="w-full md:w-auto flex-1 grid grid-cols-2 sm:grid-cols-4 gap-6 md:pl-8 md:border-l md:border-outline-variant">
+              <div className="flex flex-col gap-1">
+                <span className="font-code text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">
+                  {totalStudents}
+                </span>
+                <span className="font-body text-body-md text-on-surface-variant">
+                  ASTU students
+                </span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="font-code text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">
+                  {totalSessions}
+                </span>
+                <span className="font-body text-body-md text-on-surface-variant">
+                  Sessions logged
+                </span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="font-code text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">
+                  {totalSolved.toLocaleString()}
+                </span>
+                <span className="font-body text-body-md text-on-surface-variant">
+                  Problems solved
+                </span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="font-code text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">
+                  {totalProblems}
+                </span>
+                <span className="font-body text-body-md text-on-surface-variant">
+                  Sheet problems
+                </span>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* About Section */}
+        {/* About Section — Interactive Terminal Inspector */}
         <section
           id="about"
           className="max-w-6xl mx-auto px-gutter-lg py-16 md:py-section flex flex-col gap-gutter-xl"
@@ -277,66 +364,87 @@ export function LandingView() {
               Built by CSEC ASTU for every problem solver on campus
             </h2>
             <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              Whether you are writing your first loop in C++ or targeting a
-              medal at the Ethiopian Collegiate Programming Contest (EtCPC), our
-              structured track turns theory into speed under pressure.
+              Whether you are writing your first loop or targeting a medal at
+              EtCPC, our structured track turns fundamentals into contest speed.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <article className="bg-surface-container border border-outline-variant rounded-lg p-6 h-full flex flex-col gap-3">
-              <header className="flex items-center justify-between gap-3">
-                <Code2 className="w-6 h-6 text-primary" aria-hidden="true" />
-                <span className="font-code text-label-sm text-on-surface-variant">
-                  01 // FUNDAMENTALS
-                </span>
-              </header>
-              <h3 className="font-title text-title-lg text-on-surface">
-                First Algorithm to Contest Ready
-              </h3>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Start with complexity analysis and STL containers, then progress
-                systematically into graphs, dynamic programming, and segment
-                trees.
-              </p>
-            </article>
+          {/* Open Borderless Terminal Split */}
+          <div className="border-y border-outline-variant grid grid-cols-1 lg:grid-cols-12">
+            {/* Command Selector */}
+            <div
+              role="tablist"
+              aria-label="Bootcamp tracks"
+              className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-outline-variant divide-y divide-outline-variant"
+            >
+              {ABOUT_TRACKS.map((track, idx) => {
+                const selected = idx === activeAboutIdx;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveAboutIdx(idx)}
+                    className={`w-full text-left py-5 px-4 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                      selected
+                        ? 'border-l-2 border-l-primary bg-primary/5'
+                        : 'border-l-2 border-l-transparent hover:bg-surface-container/50'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p
+                        className={`font-code text-code-sm truncate ${
+                          selected ? 'text-primary' : 'text-on-surface-variant'
+                        }`}
+                      >
+                        $ {track.cmd}
+                      </p>
+                      <p className="font-title text-title-md text-on-surface mt-1 truncate">
+                        {track.label}
+                      </p>
+                    </div>
+                    <span className="font-code text-label-sm text-outline shrink-0">
+                      {track.id}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-            <article className="bg-surface-container border border-outline-variant rounded-lg p-6 h-full flex flex-col gap-3">
-              <header className="flex items-center justify-between gap-3">
-                <Users className="w-6 h-6 text-primary" aria-hidden="true" />
-                <span className="font-code text-label-sm text-on-surface-variant">
-                  02 // ALL LEVELS
-                </span>
-              </header>
-              <h3 className="font-title text-title-lg text-on-surface">
-                Open to All ASTU Students
-              </h3>
-              <p className="font-body text-body-md text-on-surface-variant">
-                First-year freshmen and senior CSE/SE majors collaborate in
-                peer-mentored pods with weekly live debugging and editorial
-                walkthroughs.
-              </p>
-            </article>
+            {/* Terminal Output Pane */}
+            <div
+              role="tabpanel"
+              className="lg:col-span-7 py-6 px-4 lg:px-8 flex flex-col justify-between gap-6"
+            >
+              <div className="flex flex-col gap-3">
+                <div className="font-code text-code-sm text-on-surface-variant flex items-center gap-2">
+                  <Terminal className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                  <span>csec@astu:~$ {currentAbout.cmd}</span>
+                </div>
+                <h3 className="font-headline text-headline-md text-on-surface">
+                  {currentAbout.label}
+                </h3>
+                <p className="font-body text-body-lg text-on-surface-variant leading-relaxed">
+                  {currentAbout.summary}
+                </p>
+              </div>
 
-            <article className="bg-surface-container border border-outline-variant rounded-lg p-6 h-full flex flex-col gap-3">
-              <header className="flex items-center justify-between gap-3">
-                <Trophy className="w-6 h-6 text-primary" aria-hidden="true" />
-                <span className="font-code text-label-sm text-on-surface-variant">
-                  03 // ICPC &amp; CAREERS
+              <div className="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-4 font-code text-label-sm text-on-surface-variant">
+                  {currentAbout.tags.map((tag) => (
+                    <span key={tag}>#{tag}</span>
+                  ))}
+                </div>
+                <span className="font-code text-label-sm text-primary">
+                  exit 0
                 </span>
-              </header>
-              <h3 className="font-title text-title-lg text-on-surface">
-                EtCPC &amp; Technical Interviews
-              </h3>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Sharpens algorithmic intuition for ICPC-style regional contests
-                and global software engineering interviews.
-              </p>
-            </article>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Curriculum Roadmap */}
+        {/* Curriculum Roadmap — Open Hairline Execution List */}
         <section
           id="curriculum"
           className="border-t border-outline-variant bg-surface-container-low"
@@ -350,37 +458,32 @@ export function LandingView() {
                 4-Week Algorithmic Curriculum
               </h2>
               <p className="font-body text-body-lg text-on-surface-variant">
-                Each week pairs a 90-minute interactive lecture with a curated
-                6-problem Codeforces mashup.
+                Each week pairs Saturday &amp; Sunday lab sessions with curated
+                Codeforces and LeetCode problems on the Progress Sheet.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div className="border-y border-outline-variant divide-y divide-outline-variant">
               {CURRICULUM_WEEKS.map((week) => (
                 <div
                   key={week.code}
-                  className="bg-surface-container border border-outline-variant rounded-lg p-5 flex items-center justify-between gap-4 hover:border-outline transition-colors duration-state-change"
+                  className="group py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-container/40 px-2 transition-colors"
                 >
-                  <div className="flex items-center gap-4 min-w-0">
+                  <div className="flex items-baseline gap-5 min-w-0">
                     <span className="font-code text-code-md text-primary tabular-nums shrink-0">
                       {week.code}
                     </span>
                     <div className="min-w-0">
-                      <h3 className="font-title text-title-md text-on-surface">
+                      <h3 className="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors">
                         {week.title}
                       </h3>
-                      <p className="font-body text-body-md text-on-surface-variant">
+                      <p className="font-code text-code-sm text-on-surface-variant mt-1">
                         {week.topics}
                       </p>
                     </div>
                   </div>
-                  <span
-                    className={`px-2.5 py-1 rounded-full font-code text-label-sm whitespace-nowrap shrink-0 ${week.level === 'Contest Pro'
-                      ? 'bg-primary-container text-on-primary-container'
-                      : 'bg-surface-container-high border border-outline-variant text-on-surface-variant'
-                      }`}
-                  >
-                    {week.level}
+                  <span className="font-code text-label-sm text-on-surface-variant uppercase tracking-wider shrink-0">
+                    [{week.level}]
                   </span>
                 </div>
               ))}
@@ -404,13 +507,13 @@ export function LandingView() {
               </h2>
             </div>
 
-            <div className="bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col gap-5">
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant">
+            <div className="border-y border-outline-variant divide-y divide-outline-variant">
+              <div className="py-5 flex items-start justify-between gap-4">
                 <div>
                   <p className="font-title text-title-md text-on-surface">
                     Saturday Lecture &amp; Practice
                   </p>
-                  <p className="font-body text-body-md text-on-surface-variant">
+                  <p className="font-body text-body-md text-on-surface-variant mt-0.5">
                     Concept walkthrough + guided problem solving
                   </p>
                 </div>
@@ -419,12 +522,12 @@ export function LandingView() {
                 </span>
               </div>
 
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant">
+              <div className="py-5 flex items-start justify-between gap-4">
                 <div>
                   <p className="font-title text-title-md text-on-surface">
                     Sunday Practice &amp; Lab Session
                   </p>
-                  <p className="font-body text-body-md text-on-surface-variant">
+                  <p className="font-body text-body-md text-on-surface-variant mt-0.5">
                     Hands-on coding, live debugging &amp; upsolving
                   </p>
                 </div>
@@ -433,9 +536,9 @@ export function LandingView() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-3 text-on-surface-variant">
-                <MapPin className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span className="font-body text-body-md">
+              <div className="py-4 flex items-center gap-3 text-on-surface-variant">
+                <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                <span className="font-code text-code-sm">
                   ASTU Main Campus • Block 508, CS Lab 10
                 </span>
               </div>
@@ -465,154 +568,126 @@ export function LandingView() {
               </Link>
             </div>
 
-            <div className="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead className="bg-surface-container-high border-b border-outline-variant">
-                    <tr>
-                      <th
-                        scope="col"
-                        className="px-5 py-3 font-label text-label-md text-on-surface-variant"
+            <div className="border-y border-outline-variant overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead className="border-b border-outline-variant">
+                  <tr>
+                    <th
+                      scope="col"
+                      className="py-3 pr-4 font-code text-label-sm text-on-surface-variant uppercase"
+                    >
+                      Rank
+                    </th>
+                    <th
+                      scope="col"
+                      className="py-3 px-4 font-code text-label-sm text-on-surface-variant uppercase"
+                    >
+                      Name
+                    </th>
+                    <th
+                      scope="col"
+                      className="py-3 px-4 font-code text-label-sm text-on-surface-variant uppercase"
+                    >
+                      Solved
+                    </th>
+                    <th
+                      scope="col"
+                      className="py-3 pl-4 font-code text-label-sm text-on-surface-variant uppercase"
+                    >
+                      Streak
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant">
+                  {topFive.map((student, index) => {
+                    const isFirst = index === 0;
+                    const rankLabel = `#${String(index + 1).padStart(2, '0')}`;
+                    return (
+                      <tr
+                        key={student.id}
+                        className="hover:bg-surface-container/40 transition-colors duration-state-change"
                       >
-                        Rank
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-5 py-3 font-label text-label-md text-on-surface-variant"
-                      >
-                        Name
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-5 py-3 font-label text-label-md text-on-surface-variant"
-                      >
-                        Solved
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-5 py-3 font-label text-label-md text-on-surface-variant"
-                      >
-                        Streak
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-outline-variant">
-                    {topFive.map((student, index) => {
-                      const isFirst = index === 0;
-                      const rankLabel = `#${String(index + 1).padStart(2, '0')}`;
-                      return (
-                        <tr
-                          key={student.id}
-                          className="hover:bg-surface-container-high transition-colors duration-state-change"
+                        <td
+                          className={`py-3.5 pr-4 font-code text-code-md tabular-nums ${isFirst ? 'text-primary' : 'text-on-surface-variant'
+                            }`}
                         >
-                          <td
-                            className={`px-5 py-3.5 font-code text-code-md tabular-nums ${isFirst ? 'text-primary' : 'text-on-surface'
-                              }`}
-                          >
-                            {rankLabel}
-                          </td>
-                          <td
-                            className={`px-5 py-3.5 font-code text-code-md ${isFirst ? 'text-primary' : 'text-on-surface'
-                              }`}
-                          >
-                            {student.name || student.handle}
-                          </td>
-                          <td className="px-5 py-3.5 font-code text-code-md text-on-surface tabular-nums">
-                            {student.solved}
-                          </td>
-                          <td className="px-5 py-3.5 font-code text-code-md text-primary tabular-nums">
-                            <span className="inline-flex items-center gap-1">
-                              <Flame
-                                className="w-4 h-4 text-primary fill-primary"
-                                aria-hidden="true"
-                              />
-                              {student.longestStreak}
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                          {rankLabel}
+                        </td>
+                        <td
+                          className={`py-3.5 px-4 font-code text-code-md ${isFirst ? 'text-primary' : 'text-on-surface'
+                            }`}
+                        >
+                          {student.name || student.handle}
+                        </td>
+                        <td className="py-3.5 px-4 font-code text-code-md text-on-surface tabular-nums">
+                          {student.solved}
+                        </td>
+                        <td className="py-3.5 pl-4 font-code text-code-md text-primary tabular-nums">
+                          <span className="inline-flex items-center gap-1">
+                            <Flame
+                              className="w-4 h-4 text-primary fill-primary"
+                              aria-hidden="true"
+                            />
+                            {student.longestStreak}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
 
-        {/* Resources Section */}
+        {/* Resources Section — Terminal Directory Listing */}
         <section className="border-t border-outline-variant bg-surface-container-low">
           <div className="max-w-6xl mx-auto px-gutter-lg py-16 md:py-section flex flex-col gap-gutter-xl">
             <div className="flex flex-col gap-2">
               <span className="font-code text-code-sm text-primary">
-                &gt; ls /resources
+                &gt; ls -la /resources
               </span>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
                 Practice &amp; Handbooks
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-              <a
-                href="https://codeforces.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-surface-container border border-outline-variant rounded-lg p-5 h-full flex flex-col gap-2 hover:border-primary transition-colors duration-state-change"
-              >
-                <Terminal className="w-6 h-6 text-primary" aria-hidden="true" />
-                <h3 className="font-title text-title-md text-on-surface">
-                  Codeforces ASTU
-                </h3>
-                <p className="font-body text-body-md text-on-surface-variant">
-                  Official club group for weekly mashups and Div 2/3 ladders.
-                </p>
-              </a>
-              <a
-                href="https://cses.fi/problemset/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-surface-container border border-outline-variant rounded-lg p-5 h-full flex flex-col gap-2 hover:border-primary transition-colors duration-state-change"
-              >
-                <Database className="w-6 h-6 text-primary" aria-hidden="true" />
-                <h3 className="font-title text-title-md text-on-surface">
-                  CSES Problem Set
-                </h3>
-                <p className="font-body text-body-md text-on-surface-variant">
-                  300 classic algorithmic tasks covering DP, graphs, and trees.
-                </p>
-              </a>
-              <a
-                href="https://cp-algorithms.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-surface-container border border-outline-variant rounded-lg p-5 h-full flex flex-col gap-2 hover:border-primary transition-colors duration-state-change"
-              >
-                <BookOpen className="w-6 h-6 text-primary" aria-hidden="true" />
-                <h3 className="font-title text-title-md text-on-surface">
-                  CP-Algorithms
-                </h3>
-                <p className="font-body text-body-md text-on-surface-variant">
-                  Reference implementations and complexity proofs in C++.
-                </p>
-              </a>
-              <a
-                href="https://icpc.global"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-surface-container border border-outline-variant rounded-lg p-5 h-full flex flex-col gap-2 hover:border-primary transition-colors duration-state-change"
-              >
-                <Award className="w-6 h-6 text-primary" aria-hidden="true" />
-                <h3 className="font-title text-title-md text-on-surface">
-                  EtCPC Archive
-                </h3>
-                <p className="font-body text-body-md text-on-surface-variant">
-                  Past Ethiopian Collegiate Programming Contest problem sets.
-                </p>
-              </a>
+            <div className="border-y border-outline-variant divide-y divide-outline-variant">
+              {RESOURCE_ENTRIES.map((res) => (
+                <a
+                  key={res.slug}
+                  href={res.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group py-4 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-container/40 transition-colors duration-state-change"
+                >
+                  <div className="flex flex-wrap items-center gap-3 min-w-0">
+                    <span className="hidden md:inline font-code text-label-sm text-outline">
+                      {res.perms}
+                    </span>
+                    <span className="font-code text-code-md text-primary shrink-0">
+                      /{res.slug}
+                    </span>
+                    <span className="font-title text-title-md text-on-surface group-hover:text-primary transition-colors">
+                      {res.title}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between sm:justify-end gap-4 min-w-0">
+                    <span className="font-body text-body-md text-on-surface-variant truncate">
+                      {res.desc}
+                    </span>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-on-surface-variant group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </a>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* FAQ Accordion */}
+        {/* FAQ Accordion — Open Hairline List */}
         <section
           id="faq"
           className="max-w-4xl mx-auto px-gutter-lg py-16 md:py-section flex flex-col gap-gutter-xl"
@@ -626,19 +701,16 @@ export function LandingView() {
             </h2>
           </div>
 
-          <div className="flex flex-col gap-gutter-md">
+          <div className="border-y border-outline-variant divide-y divide-outline-variant">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
-                <div
-                  key={item.question}
-                  className="bg-surface-container border border-outline-variant rounded-lg p-5"
-                >
+                <div key={item.question} className="py-5">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 text-left cursor-pointer font-title text-title-md text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                    className="w-full flex items-center justify-between gap-4 text-left cursor-pointer font-title text-title-md text-on-surface hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
                   >
                     <span>{item.question}</span>
                     <ChevronDown

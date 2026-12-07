@@ -114,6 +114,10 @@ interface BootcampContextValue {
     difficulty: string;
   }) => Promise<{ ok: boolean; message?: string }>;
   deleteProblem: (id: string) => Promise<{ ok: boolean; message?: string }>;
+  rejectSubmission: (
+    studentId: string,
+    problemId: string
+  ) => Promise<{ ok: boolean; message?: string }>;
   refreshFromSheet: () => Promise<void>;
   isSheetSynced: boolean;
   resetDemoState: () => void;
@@ -892,6 +896,47 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
     [postToSheet, refreshFromSheet]
   );
 
+  const rejectSubmission = useCallback(
+    async (
+      studentId: string,
+      problemId: string
+    ): Promise<{ ok: boolean; message?: string }> => {
+      if (!APPS_SCRIPT_URL) {
+        setState((curr) => ({
+          ...curr,
+          submissions: curr.submissions.filter(
+            (sub) =>
+              !(sub.studentId === studentId && sub.problemId === problemId)
+          ),
+        }));
+        return { ok: true };
+      }
+      try {
+        const res = (await postToSheet({
+          action: 'rejectSubmission',
+          passphrase: ADMIN_PASSPHRASE,
+          studentId,
+          problemId,
+        })) as { ok?: boolean; message?: string } | null;
+
+        if (res?.ok) {
+          await refreshFromSheet();
+          return { ok: true };
+        }
+        return {
+          ok: false,
+          message: res?.message || 'Could not reject submission.',
+        };
+      } catch {
+        return {
+          ok: false,
+          message: 'Could not reach Google Sheets. Please try again.',
+        };
+      }
+    },
+    [postToSheet, refreshFromSheet]
+  );
+
   const resetDemoState = useCallback(() => {
     setState(DEFAULT_PERSISTED);
     setSecondsRemaining(165);
@@ -954,6 +999,7 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       addProblem,
       updateProblem,
       deleteProblem,
+      rejectSubmission,
       refreshFromSheet,
       isSheetSynced,
       resetDemoState,
@@ -985,6 +1031,7 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       addProblem,
       updateProblem,
       deleteProblem,
+      rejectSubmission,
       refreshFromSheet,
       isSheetSynced,
       resetDemoState,

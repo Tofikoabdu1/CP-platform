@@ -8,7 +8,13 @@ import { useBootcamp } from '@/lib/bootcamp-store';
 import { PublicHeader } from './PublicHeader';
 import { PublicFooter } from './PublicFooter';
 
-type SortField = 'rank' | 'name' | 'score' | 'attendancePct' | 'longestStreak';
+type SortField =
+  | 'rank'
+  | 'name'
+  | 'score'
+  | 'solved'
+  | 'attendancePct'
+  | 'longestStreak';
 
 export function LeaderboardView() {
   const { leaderboard } = useBootcamp();
@@ -71,8 +77,9 @@ export function LeaderboardView() {
             Ranked by attendance consistency, longest streak, and solved mashup
             problems.
           </p>
-          <span className="inline-flex self-start items-center px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-code text-code-sm text-on-surface-variant">
-            score = attendance% + (streak × 10) + (solved × 5)
+          <span className="inline-flex self-start items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container/70 border border-primary/50 font-code text-code-sm text-on-primary-container shadow-[0_0_18px_-6px_rgba(34,245,122,0.35)]">
+            <span className="text-primary font-bold">score =</span>
+            <span>attendance% + (streak × 10) + (solved × 5)</span>
           </span>
         </div>
 
@@ -246,6 +253,19 @@ export function LeaderboardView() {
                   >
                     <button
                       type="button"
+                      onClick={() => handleSort('solved')}
+                      className="inline-flex items-center gap-1.5 hover:text-on-surface transition-colors cursor-pointer"
+                    >
+                      <span>Solved</span>
+                      <ArrowUpDown className="w-3.5 h-3.5 opacity-60" />
+                    </button>
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-5 py-3.5 font-label text-label-md text-on-surface-variant"
+                  >
+                    <button
+                      type="button"
                       onClick={() => handleSort('attendancePct')}
                       className="inline-flex items-center gap-1.5 hover:text-on-surface transition-colors cursor-pointer"
                     >
@@ -298,6 +318,9 @@ export function LeaderboardView() {
                       </td>
                       <td className="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">
                         {student.score} pts
+                      </td>
+                      <td className="px-5 py-4 font-code text-code-md text-primary tabular-nums">
+                        {student.solved}
                       </td>
                       <td className="px-5 py-4 font-code text-code-md text-on-surface tabular-nums">
                         {student.attendancePct}%

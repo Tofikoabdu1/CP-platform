@@ -169,7 +169,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 70% 35%, rgba(34, 245, 122, 0.12), transparent 50%),
-    radial-gradient(circle at 25% 60%, rgba(139, 92, 246, 0.12), transparent 55%);
+    radial-gradient(circle at 25% 60%, rgba(243, 239, 247, 0.05), transparent 55%);
 }
 
 .hero-glow::before,
@@ -196,7 +196,7 @@
   height: 32rem;
   bottom: -10rem;
   left: 6%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.14), transparent 70%);
+  background: radial-gradient(circle, rgba(243, 239, 247, 0.06), transparent 70%);
   animation: ambient-drift-secondary 20s ease-in-out infinite alternate;
 }
 
@@ -205,7 +205,7 @@
 }
 
 .auth-glow {
-  background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.12), transparent 50%);
+  background: radial-gradient(circle at 50% 45%, rgba(34, 245, 122, 0.10), transparent 50%);
 }
 
 .projector-glow {
@@ -245,10 +245,35 @@
   animation: cursor-blink 1s step-end infinite;
 }
 
+@keyframes orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.orbital-ring-cw {
+  animation: orbit-cw 14s linear infinite;
+}
+
+.orbital-ring-ccw {
+  animation: orbit-ccw 9s linear infinite;
+}
+
+.orbital-ring-fast {
+  animation: orbit-cw 5.5s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor-blink,
   .hero-glow::before,
-  .hero-glow::after {
+  .hero-glow::after,
+  .orbital-ring-cw,
+  .orbital-ring-ccw,
+  .orbital-ring-fast {
     animation: none;
   }
 }

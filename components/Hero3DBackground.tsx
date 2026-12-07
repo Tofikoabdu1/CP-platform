@@ -40,7 +40,7 @@ interface Hero3DBackgroundProps {
 
 const COLORS = {
   primary: '34, 245, 122', // #22F57A
-  secondary: '139, 92, 246', // #8B5CF6
+  secondary: '243, 239, 247', // #F3EFF7 ice-white
   neutral: '172, 170, 177', // #ACAAB1
   edge: '95, 93, 100', // #5F5D64
 };

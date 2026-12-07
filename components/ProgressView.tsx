@@ -10,6 +10,7 @@ import {
   LogOut,
   ShieldCheck,
   Trophy,
+  Users,
 } from 'lucide-react';
 import { useBootcamp } from '@/lib/bootcamp-store';
 import { PublicHeader } from './PublicHeader';
@@ -163,6 +164,20 @@ export function ProgressView() {
     }
     return map;
   }, [matchedStudent, submissions]);
+
+  const solveCountByProblemId = useMemo(() => {
+    const map = new Map<string, Set<string>>();
+    for (const sub of submissions) {
+      if (!sub.problemId || !sub.studentId) continue;
+      let set = map.get(sub.problemId);
+      if (!set) {
+        set = new Set<string>();
+        map.set(sub.problemId, set);
+      }
+      set.add(sub.studentId);
+    }
+    return map;
+  }, [submissions]);
 
   const filteredProblems = useMemo(() => {
     if (weekFilter === 'ALL') return problems;
@@ -379,6 +394,7 @@ export function ProgressView() {
             filteredProblems.map((problem) => {
               const solvedUrl = solvedByProblemId.get(problem.id);
               const isSolved = Boolean(solvedUrl);
+              const solveCount = solveCountByProblemId.get(problem.id)?.size ?? 0;
               const isBusy = submittingId === problem.id;
               const feedback = feedbackByProblem[problem.id];
 
@@ -399,6 +415,10 @@ export function ProgressView() {
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-code text-label-sm text-on-surface-variant">
                         {problem.difficulty}
+                      </span>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-code text-label-sm text-on-surface-variant tabular-nums">
+                        <Users className="w-3 h-3 text-primary" aria-hidden="true" />
+                        {solveCount} / {leaderboard.length} solved
                       </span>
                     </div>
 
