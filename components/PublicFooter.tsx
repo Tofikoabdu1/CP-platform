@@ -54,12 +54,20 @@ export function PublicFooter({ showAdminLink = true }: PublicFooterProps) {
             LinkedIn
           </a>
           {showAdminLink && (
-            <Link
-              href="/admin/login"
-              className="font-code text-code-sm text-on-surface-variant hover:text-secondary transition-colors"
-            >
-              Admin
-            </Link>
+            <>
+              <Link
+                href="/mentor/login"
+                className="font-code text-code-sm text-on-surface-variant hover:text-primary transition-colors"
+              >
+                Mentor
+              </Link>
+              <Link
+                href="/admin/login"
+                className="font-code text-code-sm text-on-surface-variant hover:text-primary transition-colors"
+              >
+                Admin
+              </Link>
+            </>
           )}
         </div>
       </div>

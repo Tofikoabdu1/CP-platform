@@ -55,6 +55,7 @@ interface PersistedState {
   submittedIds: Record<string, string>; // studentId -> original timestamp
   extraCheckIns: number;
   isAdminAuthed: boolean;
+  isMentorAuthed: boolean;
 }
 
 interface BootcampContextValue {
@@ -71,10 +72,13 @@ interface BootcampContextValue {
   weeklyTrend: WeeklyTrendPoint[];
   heatmapCells: HeatmapCell[];
   isAdminAuthed: boolean;
+  isMentorAuthed: boolean;
   isHydrated: boolean;
   lastVerdict: CheckInVerdictResult | null;
   authenticateAdmin: (passphrase: string) => boolean;
   logoutAdmin: () => void;
+  authenticateMentor: (passphrase: string) => boolean;
+  logoutMentor: () => void;
   startNewSession: (input: {
     weekLabel?: string;
     topic: string;
@@ -126,6 +130,8 @@ interface BootcampContextValue {
 const STORAGE_KEY = 'csec_astu_bootcamp_state_v1';
 const ADMIN_PASSPHRASE =
   process.env.NEXT_PUBLIC_ADMIN_PASSPHRASE?.trim() || 'csec-astu-2026';
+const MENTOR_PASSPHRASE =
+  process.env.NEXT_PUBLIC_MENTOR_PASSPHRASE?.trim() || 'csec-mentor-2026';
 const APPS_SCRIPT_URL =
   process.env.NEXT_PUBLIC_APPS_SCRIPT_URL?.trim() || '';
 
@@ -139,6 +145,7 @@ const DEFAULT_PERSISTED: PersistedState = {
   submittedIds: {},
   extraCheckIns: 0,
   isAdminAuthed: false,
+  isMentorAuthed: false,
 };
 
 const BootcampContext = createContext<BootcampContextValue | null>(null);
@@ -303,6 +310,7 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
                 ? parsed.extraCheckIns
                 : prev.extraCheckIns,
             isAdminAuthed: Boolean(parsed.isAdminAuthed),
+            isMentorAuthed: Boolean(parsed.isMentorAuthed),
           }));
         }
       } catch {
@@ -406,6 +414,19 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
 
   const logoutAdmin = useCallback(() => {
     setState((curr) => ({ ...curr, isAdminAuthed: false }));
+  }, []);
+
+  const authenticateMentor = useCallback((passphrase: string) => {
+    const normalized = passphrase.trim();
+    if (normalized.length > 0 && normalized === MENTOR_PASSPHRASE) {
+      setState((curr) => ({ ...curr, isMentorAuthed: true }));
+      return true;
+    }
+    return false;
+  }, []);
+
+  const logoutMentor = useCallback(() => {
+    setState((curr) => ({ ...curr, isMentorAuthed: false }));
   }, []);
 
   const startNewSession = useCallback(
@@ -986,10 +1007,13 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       weeklyTrend,
       heatmapCells,
       isAdminAuthed: state.isAdminAuthed,
+      isMentorAuthed: state.isMentorAuthed,
       isHydrated,
       lastVerdict,
       authenticateAdmin,
       logoutAdmin,
+      authenticateMentor,
+      logoutMentor,
       startNewSession,
       toggleSessionActive,
       rotateCodeNow,
@@ -1018,10 +1042,13 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       weeklyTrend,
       heatmapCells,
       state.isAdminAuthed,
+      state.isMentorAuthed,
       isHydrated,
       lastVerdict,
       authenticateAdmin,
       logoutAdmin,
+      authenticateMentor,
+      logoutMentor,
       startNewSession,
       toggleSessionActive,
       rotateCodeNow,
