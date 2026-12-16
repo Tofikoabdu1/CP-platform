@@ -3,11 +3,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
+  AlertTriangle,
   CheckCircle2,
   ExternalLink,
   Flame,
   Loader2,
   LogOut,
+  Pencil,
   ShieldCheck,
   Trophy,
   Users,
@@ -46,8 +48,14 @@ function decodeJwtPayload(token: string): { email?: string; name?: string } | nu
 }
 
 export function ProgressView() {
-  const { problems, submissions, leaderboard, submitProblemSolution } =
-    useBootcamp();
+  const {
+    problems,
+    submissions,
+    rejectedSubmissions,
+    leaderboard,
+    submitProblemSolution,
+    updateProblemSubmission,
+  } = useBootcamp();
 
   const [auth, setAuth] = useState<GoogleAuthState | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -56,6 +64,8 @@ export function ProgressView() {
   const [linksByProblem, setLinksByProblem] = useState<Record<string, string>>(
     {}
   );
+  const [editingProblemId, setEditingProblemId] = useState<string | null>(null);
+  const [editLinkValue, setEditLinkValue] = useState('');
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [feedbackByProblem, setFeedbackByProblem] = useState<
     Record<string, { ok: boolean; text: string }>
@@ -165,6 +175,20 @@ export function ProgressView() {
     return map;
   }, [matchedStudent, submissions]);
 
+  const rejectedProblemIds = useMemo(() => {
+    const set = new Set<string>();
+    if (!matchedStudent) return set;
+    for (const sub of rejectedSubmissions) {
+      if (
+        sub.studentId === matchedStudent.id &&
+        !solvedByProblemId.has(sub.problemId)
+      ) {
+        set.add(sub.problemId);
+      }
+    }
+    return set;
+  }, [matchedStudent, rejectedSubmissions, solvedByProblemId]);
+
   const solveCountByProblemId = useMemo(() => {
     const map = new Map<string, Set<string>>();
     for (const sub of submissions) {
@@ -237,6 +261,45 @@ export function ProgressView() {
         [problemId]: {
           ok: false,
           text: res.message || 'Submission failed.',
+        },
+      }));
+    }
+  };
+
+  const handleSaveEditedLink = async (problemId: string) => {
+    if (!auth) return;
+    const url = editLinkValue.trim();
+    if (!url) {
+      setFeedbackByProblem((prev) => ({
+        ...prev,
+        [problemId]: {
+          ok: false,
+          text: 'Paste a valid Codeforces or LeetCode submission link.',
+        },
+      }));
+      return;
+    }
+
+    setSubmittingId(problemId);
+    const res = await updateProblemSubmission(problemId, url, auth.idToken);
+    setSubmittingId(null);
+
+    if (res.ok) {
+      setEditingProblemId(null);
+      setEditLinkValue('');
+      setFeedbackByProblem((prev) => ({
+        ...prev,
+        [problemId]: {
+          ok: true,
+          text: 'Submission link updated.',
+        },
+      }));
+    } else {
+      setFeedbackByProblem((prev) => ({
+        ...prev,
+        [problemId]: {
+          ok: false,
+          text: res.message || 'Could not update submission link.',
         },
       }));
     }
@@ -394,6 +457,8 @@ export function ProgressView() {
             filteredProblems.map((problem) => {
               const solvedUrl = solvedByProblemId.get(problem.id);
               const isSolved = Boolean(solvedUrl);
+              const isRejected = !isSolved && rejectedProblemIds.has(problem.id);
+              const isEditing = isSolved && editingProblemId === problem.id;
               const solveCount = solveCountByProblemId.get(problem.id)?.size ?? 0;
               const isBusy = submittingId === problem.id;
               const feedback = feedbackByProblem[problem.id];
@@ -435,6 +500,16 @@ export function ProgressView() {
                       />
                     </a>
 
+                    {isRejected ? (
+                      <p className="inline-flex items-center gap-1.5 font-code text-code-sm text-error">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                        <span>
+                          Previous submission was rejected — please resubmit a
+                          valid link.
+                        </span>
+                      </p>
+                    ) : null}
+
                     {feedback ? (
                       <p
                         className={`font-code text-code-sm ${
@@ -447,24 +522,71 @@ export function ProgressView() {
                   </div>
 
                   {isSolved ? (
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-code text-code-sm">
-                        <CheckCircle2
-                          className="w-4 h-4 shrink-0"
-                          aria-hidden="true"
+                    isEditing ? (
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:w-[460px] shrink-0">
+                        <input
+                          type="url"
+                          value={editLinkValue}
+                          onChange={(e) => setEditLinkValue(e.target.value)}
+                          placeholder="https://codeforces.com/... or leetcode.com/..."
+                          disabled={isBusy}
+                          className="flex-1 px-3.5 py-2.5 rounded-[8px] bg-surface-container-low border border-primary/50 text-on-surface font-code text-code-sm placeholder:text-on-surface-variant focus:border-primary focus:outline-none disabled:opacity-50"
                         />
-                        <span>Solved</span>
-                      </span>
-                      <a
-                        href={solvedUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] bg-surface-container-high border border-outline-variant font-code text-code-sm text-on-surface-variant hover:text-on-surface"
-                      >
-                        <span>Submission</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => handleSaveEditedLink(problem.id)}
+                            className="px-3.5 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors disabled:opacity-50 cursor-pointer"
+                          >
+                            {isBusy ? 'Saving...' : 'Save'}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => {
+                              setEditingProblemId(null);
+                              setEditLinkValue('');
+                            }}
+                            className="px-3 py-2.5 rounded-[8px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-code text-code-sm">
+                          <CheckCircle2
+                            className="w-4 h-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>Solved</span>
+                        </span>
+                        <a
+                          href={solvedUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] bg-surface-container-high border border-outline-variant font-code text-code-sm text-on-surface-variant hover:text-on-surface"
+                        >
+                          <span>Submission</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                        {auth ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingProblemId(problem.id);
+                              setEditLinkValue(solvedUrl || '');
+                            }}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] bg-surface-container-high border border-outline-variant font-code text-code-sm text-on-surface-variant hover:text-primary hover:border-primary transition-colors cursor-pointer"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                            <span>Edit Link</span>
+                          </button>
+                        ) : null}
+                      </div>
+                    )
                   ) : (
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:w-[440px] shrink-0">
                       <input

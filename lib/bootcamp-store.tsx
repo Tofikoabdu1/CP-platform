@@ -68,6 +68,7 @@ interface BootcampContextValue {
   roster: StudentRecord[];
   problems: ProblemRecord[];
   submissions: SubmissionRecord[];
+  rejectedSubmissions: SubmissionRecord[];
   sessionMetrics: SessionBarMetric[];
   weeklyTrend: WeeklyTrendPoint[];
   heatmapCells: HeatmapCell[];
@@ -102,6 +103,11 @@ interface BootcampContextValue {
     submissionUrl: string,
     idToken: string
   ) => Promise<{ ok: boolean; message?: string; streak?: number }>;
+  updateProblemSubmission: (
+    problemId: string,
+    submissionUrl: string,
+    idToken: string
+  ) => Promise<{ ok: boolean; message?: string }>;
   addProblem: (input: {
     week: string;
     title: string;
@@ -167,6 +173,9 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
     useState<WeeklyTrendPoint[]>(WEEKLY_TREND_POINTS);
   const [heatmapCells, setHeatmapCells] =
     useState<HeatmapCell[]>(HEATMAP_CELLS);
+  const [rejectedSubmissions, setRejectedSubmissions] = useState<
+    SubmissionRecord[]
+  >([]);
   const [isHydrated, setIsHydrated] = useState(false);
   const hydratedRef = useRef(false);
 
@@ -192,11 +201,16 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
         feed?: CheckInEntry[];
         problems?: ProblemRecord[];
         submissions?: SubmissionRecord[];
+        rejectedSubmissions?: SubmissionRecord[];
         totalCheckIns?: number;
         sessionMetrics?: SessionBarMetric[];
         dailyActivity?: Record<string, number>;
       };
       if (!data.ok) return;
+
+      if (Array.isArray(data.rejectedSubmissions)) {
+        setRejectedSubmissions(data.rejectedSubmissions);
+      }
 
       if (typeof data.totalCheckIns === 'number') {
         setSheetTotalCheckIns(data.totalCheckIns);
@@ -796,6 +810,41 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
     [postToSheet, refreshFromSheet]
   );
 
+  const updateProblemSubmission = useCallback(
+    async (
+      problemId: string,
+      submissionUrl: string,
+      idToken: string
+    ): Promise<{ ok: boolean; message?: string }> => {
+      if (!APPS_SCRIPT_URL) {
+        return { ok: false, message: 'Google Sheets URL is not configured.' };
+      }
+      try {
+        const res = (await postToSheet({
+          action: 'updateSubmission',
+          idToken,
+          problemId,
+          submissionUrl: submissionUrl.trim(),
+        })) as { ok?: boolean; message?: string } | null;
+
+        if (res?.ok) {
+          await refreshFromSheet();
+          return { ok: true };
+        }
+        return {
+          ok: false,
+          message: res?.message || 'Could not update submission link.',
+        };
+      } catch {
+        return {
+          ok: false,
+          message: 'Could not reach Google Sheets. Please try again.',
+        };
+      }
+    },
+    [postToSheet, refreshFromSheet]
+  );
+
   const addProblem = useCallback(
     async (input: {
       week: string;
@@ -1003,6 +1052,7 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       roster: state.roster,
       problems: state.problems,
       submissions: state.submissions,
+      rejectedSubmissions,
       sessionMetrics,
       weeklyTrend,
       heatmapCells,
@@ -1020,6 +1070,7 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       updateSettings,
       submitCheckIn,
       submitProblemSolution,
+      updateProblemSubmission,
       addProblem,
       updateProblem,
       deleteProblem,
@@ -1038,6 +1089,7 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       state.roster,
       state.problems,
       state.submissions,
+      rejectedSubmissions,
       sessionMetrics,
       weeklyTrend,
       heatmapCells,
@@ -1055,6 +1107,7 @@ export function BootcampProvider({ children }: { children: React.ReactNode }) {
       updateSettings,
       submitCheckIn,
       submitProblemSolution,
+      updateProblemSubmission,
       addProblem,
       updateProblem,
       deleteProblem,
